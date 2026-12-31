@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <radialGradient id="cli-bg" cx="50%" cy="35%" r="70%">
+      <stop offset="0%" stop-color="#221B16"/>
+      <stop offset="100%" stop-color="#120F0D"/>
+    </radialGradient>
+    <linearGradient id="cli-gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F0D8A8"/>
+      <stop offset="50%" stop-color="#D4AF72"/>
+      <stop offset="100%" stop-color="#9C743A"/>
+    </linearGradient>
+  </defs>
+  <!-- Terminal Console Frame -->
+  <rect width="512" height="512" rx="76" fill="url(#cli-bg)"/>
+  <rect x="24" y="24" width="464" height="464" rx="54" fill="none" stroke="url(#cli-gold)" stroke-width="10" opacity="0.5"/>
+  <!-- Console Top Title Bar -->
+  <line x1="24" y1="116" x2="488" y2="116" stroke="url(#cli-gold)" stroke-width="8" opacity="0.4"/>
+  <circle cx="80" cy="70" r="13" fill="#E85D35"/>
+  <circle cx="122" cy="70" r="13" fill="#D4AF72"/>
+  <circle cx="164" cy="70" r="13" fill="#52C48C"/>
+  <!-- Bold Terminal Prompt Chevron & Underscore (Left) -->
+  <polyline points="72,216 146,274 72,332" fill="none" stroke="#52C48C" stroke-width="32" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="154" y1="368" x2="226" y2="368" stroke="#52C48C" stroke-width="26" stroke-linecap="round"/>
+  <!-- Matching SAMS Stage Microphone & Acoustic Arc (Right) -->
+  <path d="M404 202 A112 112 0 0 1 404 328" fill="none" stroke="url(#cli-gold)" stroke-width="16" stroke-linecap="round" opacity="0.75"/>
+  <rect x="284" y="164" width="76" height="148" rx="38" fill="url(#cli-gold)"/>
+  <path d="M260 282 A62 62 0 0 0 384 282" fill="none" stroke="url(#cli-gold)" stroke-width="16" stroke-linecap="round"/>
+  <line x1="322" y1="344" x2="322" y2="394" stroke="url(#cli-gold)" stroke-width="16" stroke-linecap="round"/>
+  <line x1="274" y1="394" x2="370" y2="394" stroke="url(#cli-gold)" stroke-width="16" stroke-linecap="round"/>
+</svg>

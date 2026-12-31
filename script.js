@@ -303,8 +303,8 @@
 
                 let visibleCount = 0;
                 cards.forEach((card) => {
-                    const cat = card.dataset.category || 'game';
-                    const show = filter === 'all' || cat === filter;
+                    const cats = (card.dataset.category || 'game').split(/\s+/).filter(Boolean);
+                    const show = filter === 'all' || cats.includes(filter);
                     card.classList.toggle('is-filtered-out', !show);
                     if (show) {
                         visibleCount += 1;
