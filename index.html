@@ -17,9 +17,11 @@
     <meta name="author" content="Mark Gines Lacre">
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
     <link rel="canonical" href="https://mglogic.dev/">
+    <link rel="icon" type="image/png" href="Resources/MG_LOGO-removebg-preview.png">
+    <link rel="apple-touch-icon" href="Resources/MG_LOGO-removebg-preview.png">
 
     <meta property="og:type" content="profile">
-    <meta property="og:site_name" content="Mark Gines Lacre — MGLOGIC.DEV">
+    <meta property="og:site_name" content="Mark Gines Lacre — MGLOGICDEV">
     <meta property="og:locale" content="en_US">
     <meta property="og:title" content="Mark Gines Lacre (Mark Lacre) | Game &amp; Application Developer">
     <meta property="og:description"
@@ -47,7 +49,7 @@
           "@type": "WebSite",
           "@id": "https://mglogic.dev/#website",
           "url": "https://mglogic.dev/",
-          "name": "Mark Gines Lacre — MGLOGIC.DEV",
+          "name": "Mark Gines Lacre — MGLOGICDEV",
           "alternateName": ["Mark Lacre Portfolio", "Mark L. Portfolio", "MGLOGIC"]
         },
         {
@@ -255,9 +257,12 @@
 
     <header class="site-header">
         <nav class="navbar" aria-label="Primary navigation">
-            <a href="#hero" class="logo" aria-label="MGLOGIC.DEV Home">
-                <img src="Resources/MG_LOGO-removebg-preview.png" alt="" class="logo-img" width="28" height="28">
-                <span class="logo-text">MGLOGIC.DEV</span>
+            <a href="#hero" class="logo" aria-label="MGLOGICDEV Home">
+                <span class="logo-mark">
+                    <img src="Resources/MG_LOGO-removebg-preview.png" alt="MGLOGICDEV logo" class="logo-img" width="28"
+                        height="28">
+                </span>
+                <span class="logo-text">MGLOGICDEV</span>
             </a>
 
             <ul class="nav-links" id="navLinks">
@@ -398,7 +403,7 @@
                         <h2 id="projects-heading" class="section-title">Shipped Works</h2>
                         <span class="section-count" title="Visible builds — drag grip handles to reorder"
                             aria-label="Visible projects">
-                            <span id="projectCountNumber" data-rolling-number="4">4</span>
+                            <span id="projectCountNumber" data-rolling-number="5">5</span>
                         </span>
                     </div>
                 </div>
@@ -407,29 +412,84 @@
                         data-tactile>All</button>
                     <button type="button" class="filter-btn" role="tab" aria-selected="false" data-filter="game"
                         data-tactile>Games</button>
+                    <button type="button" class="filter-btn" role="tab" aria-selected="false" data-filter="web"
+                        data-tactile>Web</button>
                     <button type="button" class="filter-btn" role="tab" aria-selected="false" data-filter="tool"
                         data-tactile>Tools</button>
                 </div>
             </div>
 
             <div class="projects-grid" id="projectsGrid" aria-label="Reorderable project cards">
-                <article class="project-card is-featured reveal-element" data-project-id="starchord"
-                    data-category="game">
-                    <div class="card-plate plate-starchord" aria-hidden="true">
-                        <svg class="plate-art" viewBox="0 0 600 220" preserveAspectRatio="xMidYMid slice">
-                            <g stroke="currentColor" fill="none" stroke-width="1">
-                                <circle cx="300" cy="110" r="88" opacity="0.22" />
-                                <circle cx="300" cy="110" r="56" stroke-dasharray="4 5" opacity="0.34" />
-                                <polygon points="300,32 368,110 300,188 232,110" opacity="0.45" />
-                                <line x1="80" y1="110" x2="520" y2="110" opacity="0.16" />
-                                <line x1="300" y1="16" x2="300" y2="204" opacity="0.16" />
-                                <rect x="128" y="64" width="68" height="92" rx="3" opacity="0.3" />
-                                <rect x="404" y="64" width="68" height="92" rx="3" opacity="0.3" />
-                            </g>
-                            <circle cx="300" cy="110" r="6" fill="var(--accent-signal)" />
-                        </svg>
-                        <div class="plate-overlay">
+                <article class="project-card is-featured reveal-element" data-project-id="lumiere" data-category="web">
+                    <div class="card-plate has-banner plate-lumiere">
+                        <img src="Resources/lumiere-hero-banner.jpg"
+                            alt="Lumière digital photography gallery architectural hall banner" class="plate-banner"
+                            loading="lazy" decoding="async">
+                        <div class="plate-overlay" aria-hidden="true">
                             <span class="plate-code">BUILD 01</span>
+                            <span class="plate-genre">DIGITAL ART GALLERY</span>
+                        </div>
+                    </div>
+
+                    <div class="card-body">
+                        <div class="card-meta">
+                            <span class="card-type type-web">Web Gallery</span>
+                            <div class="card-meta-right">
+                                <span class="card-year" title="Released 2026">
+                                    <span data-rolling-number="2026">2026</span>
+                                </span>
+                                <button type="button" class="info-btn card-expand-btn" data-tactile
+                                    aria-label="Toggle details for Lumière" aria-expanded="false"
+                                    aria-controls="details-lumiere" title="Build notes">
+                                    <svg class="icon" aria-hidden="true">
+                                        <use href="#icon-info" />
+                                    </svg>
+                                </button>
+                                <button type="button" class="drag-handle" aria-label="Drag to reorder Lumière"
+                                    title="Drag to reorder">
+                                    <svg class="icon" aria-hidden="true">
+                                        <use href="#icon-grip" />
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="card-title-row">
+                            <img src="Resources/LumiereIcon.svg" alt="" class="card-logo" width="34" height="34"
+                                aria-hidden="true">
+                            <h3 class="card-title">Lumière</h3>
+                        </div>
+                        <p class="card-desc">An atmospheric digital exhibition space pairing monochrome photography with
+                            sculpted light and quiet spatial navigation.</p>
+                        <div id="details-lumiere" class="card-expand-panel" aria-hidden="true">
+                            <div class="card-expand-inner">
+                                <p class="card-expand-copy">Curated web gallery crafted for distraction-free visual
+                                    storytelling—built with responsive exhibition layouts, dark architectural framing,
+                                    and fluid viewing transitions.</p>
+                            </div>
+                        </div>
+                        <div class="card-footer">
+                            <p class="card-stack">Next.js · TypeScript · Tailwind CSS</p>
+                            <a href="https://lumiere-gallery-three.vercel.app/" target="_blank"
+                                rel="noopener noreferrer" class="card-link" data-tactile
+                                aria-label="Open Lumière gallery website (opens in new tab)" title="Visit Lumière">
+                                <span>Visit Gallery</span>
+                                <svg class="icon icon-xs" aria-hidden="true">
+                                    <use href="#icon-arrow-up-right" />
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="project-card reveal-element delay-1" data-project-id="starchord" data-category="game">
+                    <div class="card-plate has-banner has-emblem plate-starchord">
+                        <img src="Resources/starchord-banner.jpg"
+                            alt="STARCHORD celestial astral observatory with floating arcane cards" class="plate-banner"
+                            loading="lazy" decoding="async">
+                        <img src="Resources/tcg-wordlogo.png" alt="STARCHORD title wordmark" class="plate-wordlogo"
+                            loading="lazy" decoding="async">
+                        <div class="plate-overlay" aria-hidden="true">
+                            <span class="plate-code">BUILD 02</span>
                             <span class="plate-genre">WEB TRADING CARD GAME</span>
                         </div>
                     </div>
@@ -456,7 +516,11 @@
                                 </button>
                             </div>
                         </div>
-                        <h3 class="card-title">STARCHORD</h3>
+                        <div class="card-title-row">
+                            <img src="Resources/tcg-logo.png" alt="" class="card-logo card-logo-crest" width="34"
+                                height="34" aria-hidden="true">
+                            <h3 class="card-title">STARCHORD</h3>
+                        </div>
                         <p class="card-desc">A fantasy deck-builder where quiet strategy and living lore collide in the
                             browser.</p>
                         <div id="details-starchord" class="card-expand-panel" aria-hidden="true">
@@ -479,84 +543,12 @@
                     </div>
                 </article>
 
-                <article class="project-card reveal-element delay-1" data-project-id="cyber-defender"
-                    data-category="game">
-                    <div class="card-plate plate-cyber" aria-hidden="true">
-                        <svg class="plate-art" viewBox="0 0 420 170" preserveAspectRatio="xMidYMid slice">
-                            <g stroke="currentColor" fill="none" stroke-width="1">
-                                <path d="M24 125 L95 125 L125 62 L160 112 L205 42 L250 105 L292 78 L335 125 L396 125"
-                                    opacity="0.45" />
-                                <path
-                                    d="M210 24 L256 44 L256 88 C256 118 234 136 210 146 C186 136 164 118 164 88 L164 44 Z"
-                                    opacity="0.28" />
-                                <line x1="24" y1="85" x2="396" y2="85" stroke-dasharray="3 6" opacity="0.18" />
-                            </g>
-                            <circle cx="205" cy="42" r="4.5" fill="var(--accent-signal)" />
-                        </svg>
-                        <div class="plate-overlay">
-                            <span class="plate-code">BUILD 02</span>
-                            <span class="plate-genre">DESKTOP CARD COMBAT</span>
-                        </div>
-                    </div>
-
-                    <div class="card-body">
-                        <div class="card-meta">
-                            <span class="card-type">Card Game</span>
-                            <div class="card-meta-right">
-                                <span class="card-year" title="Released 2026">
-                                    <span data-rolling-number="2026">2026</span>
-                                </span>
-                                <button type="button" class="info-btn card-expand-btn" data-tactile
-                                    aria-label="Toggle details for Cyber Defender" aria-expanded="false"
-                                    aria-controls="details-cyber" title="Build notes">
-                                    <svg class="icon" aria-hidden="true">
-                                        <use href="#icon-info" />
-                                    </svg>
-                                </button>
-                                <button type="button" class="drag-handle" aria-label="Drag to reorder Cyber Defender"
-                                    title="Drag to reorder">
-                                    <svg class="icon" aria-hidden="true">
-                                        <use href="#icon-grip" />
-                                    </svg>
-                                </button>
-                            </div>
-                        </div>
-                        <h3 class="card-title">Cyber Defender</h3>
-                        <p class="card-desc">High-tempo cyberpunk card combat—read the intrusion, answer with the
-                            counter.</p>
-                        <div id="details-cyber" class="card-expand-panel" aria-hidden="true">
-                            <div class="card-expand-inner">
-                                <p class="card-expand-copy">Fast-paced desktop card game built in C# WinForms—read
-                                    incoming cyber intrusions and deploy precise counter-plays under pressure.</p>
-                            </div>
-                        </div>
-                        <div class="card-footer">
-                            <p class="card-stack">C# · WinForms · Visual Studio</p>
-                            <a href="https://github.com/MGLogicDev/CyberDefenderCG" target="_blank"
-                                rel="noopener noreferrer" class="card-link" data-tactile
-                                aria-label="Open Cyber Defender repository (opens in new tab)" title="View Source">
-                                <span>Source</span>
-                                <svg class="icon icon-xs" aria-hidden="true">
-                                    <use href="#icon-arrow-up-right" />
-                                </svg>
-                            </a>
-                        </div>
-                    </div>
-                </article>
-
                 <article class="project-card reveal-element delay-1" data-project-id="quest-flag" data-category="game">
-                    <div class="card-plate plate-quest" aria-hidden="true">
-                        <svg class="plate-art" viewBox="0 0 420 170" preserveAspectRatio="xMidYMid slice">
-                            <g stroke="currentColor" fill="none" stroke-width="1">
-                                <rect x="70" y="34" width="280" height="102" opacity="0.18" />
-                                <line x1="163" y1="34" x2="163" y2="136" opacity="0.18" />
-                                <line x1="256" y1="34" x2="256" y2="136" opacity="0.18" />
-                                <line x1="70" y1="85" x2="350" y2="85" opacity="0.18" />
-                                <path d="M196 130 L196 48 L256 64 L196 82" stroke-width="1.5" opacity="0.65" />
-                            </g>
-                            <circle cx="196" cy="48" r="4" fill="var(--accent-signal)" />
-                        </svg>
-                        <div class="plate-overlay">
+                    <div class="card-plate has-banner plate-quest">
+                        <img src="Resources/og-preview.png"
+                            alt="Quest of the Flag live multiplayer trivia tug-of-war arena banner" class="plate-banner"
+                            loading="lazy" decoding="async">
+                        <div class="plate-overlay" aria-hidden="true">
                             <span class="plate-code">BUILD 03</span>
                             <span class="plate-genre">1V1 TERRITORY QUIZ</span>
                         </div>
@@ -584,8 +576,13 @@
                                 </button>
                             </div>
                         </div>
-                        <h3 class="card-title">Quest of the Flag</h3>
-                        <p class="card-desc">Head-to-head trivia where every swift answer claims new ground.</p>
+                        <div class="card-title-row">
+                            <img src="Resources/qof-logo.svg" alt="" class="card-logo" width="34" height="34"
+                                aria-hidden="true">
+                            <h3 class="card-title">Quest of the Flag</h3>
+                        </div>
+                        <p class="card-desc">Head-to-head trivia tug-of-war where every swift answer claims new ground.
+                        </p>
                         <div id="details-quest" class="card-expand-panel" aria-hidden="true">
                             <div class="card-expand-inner">
                                 <p class="card-expand-copy">Competitive 1v1 browser quiz game—answer faster and sharper
@@ -607,6 +604,69 @@
                     </div>
                 </article>
 
+                <article class="project-card reveal-element delay-2" data-project-id="cyber-defender"
+                    data-category="game">
+                    <div class="card-plate has-banner has-emblem plate-cyber">
+                        <img src="Resources/cyber-defender-banner.jpg"
+                            alt="Cyber Defender retro pixel-art cyberpunk firewall battle scene"
+                            class="plate-banner plate-banner-pixel" loading="lazy" decoding="async">
+                        <img src="Resources/Banner.png_no_bg.png" alt="Cyber Defender pixel ribbon banner"
+                            class="plate-wordlogo plate-wordlogo-wide" loading="lazy" decoding="async">
+                        <div class="plate-overlay" aria-hidden="true">
+                            <span class="plate-code">BUILD 04</span>
+                            <span class="plate-genre">DESKTOP CARD COMBAT</span>
+                        </div>
+                    </div>
+
+                    <div class="card-body">
+                        <div class="card-meta">
+                            <span class="card-type">Card Game</span>
+                            <div class="card-meta-right">
+                                <span class="card-year" title="Released 2026">
+                                    <span data-rolling-number="2026">2026</span>
+                                </span>
+                                <button type="button" class="info-btn card-expand-btn" data-tactile
+                                    aria-label="Toggle details for Cyber Defender" aria-expanded="false"
+                                    aria-controls="details-cyber" title="Build notes">
+                                    <svg class="icon" aria-hidden="true">
+                                        <use href="#icon-info" />
+                                    </svg>
+                                </button>
+                                <button type="button" class="drag-handle" aria-label="Drag to reorder Cyber Defender"
+                                    title="Drag to reorder">
+                                    <svg class="icon" aria-hidden="true">
+                                        <use href="#icon-grip" />
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="card-title-row">
+                            <img src="Resources/cyber-defender-icon.png" alt="" class="card-logo card-logo-pixel"
+                                width="34" height="34" aria-hidden="true">
+                            <h3 class="card-title">Cyber Defender</h3>
+                        </div>
+                        <p class="card-desc">High-tempo cyberpunk card combat—read the intrusion, answer with the
+                            counter.</p>
+                        <div id="details-cyber" class="card-expand-panel" aria-hidden="true">
+                            <div class="card-expand-inner">
+                                <p class="card-expand-copy">Fast-paced desktop card game built in C# WinForms—read
+                                    incoming cyber intrusions and deploy precise counter-plays under pressure.</p>
+                            </div>
+                        </div>
+                        <div class="card-footer">
+                            <p class="card-stack">C# · WinForms · Visual Studio</p>
+                            <a href="https://github.com/MGLogicDev/CyberDefenderCG" target="_blank"
+                                rel="noopener noreferrer" class="card-link" data-tactile
+                                aria-label="Open Cyber Defender repository (opens in new tab)" title="View Source">
+                                <span>Source</span>
+                                <svg class="icon icon-xs" aria-hidden="true">
+                                    <use href="#icon-arrow-up-right" />
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+                </article>
+
                 <article class="project-card reveal-element delay-2" data-project-id="sams" data-category="tool">
                     <div class="card-plate plate-sams" aria-hidden="true">
                         <svg class="plate-art" viewBox="0 0 420 170" preserveAspectRatio="xMidYMid slice">
@@ -620,7 +680,7 @@
                             <rect x="218" y="88" width="7" height="12" fill="var(--accent-signal)" />
                         </svg>
                         <div class="plate-overlay">
-                            <span class="plate-code">BUILD 04</span>
+                            <span class="plate-code">BUILD 05</span>
                             <span class="plate-genre">TERMINAL UTILITY</span>
                         </div>
                     </div>
@@ -811,7 +871,13 @@
                 </form>
 
                 <footer class="contact-footer">
-                    <span class="copyright">© Mark Gines Lacre · MGLOGIC.DEV</span>
+                    <span class="footer-brand">
+                        <span class="logo-mark logo-mark-sm" aria-hidden="true">
+                            <img src="Resources/MG_LOGO-removebg-preview.png" alt="" class="logo-img" width="20"
+                                height="20">
+                        </span>
+                        <span class="copyright">© Mark Gines Lacre · MGLOGICDEV</span>
+                    </span>
                     <div class="social-row">
                         <a href="https://github.com/mglogicdev" target="_blank" rel="noopener noreferrer"
                             class="social-link" data-tactile aria-label="GitHub profile (opens in new tab)"
@@ -834,6 +900,10 @@
                             <svg class="icon icon-xs" aria-hidden="true">
                                 <use href="#icon-arrow-up-right" />
                             </svg>
+                        </a>
+                        <a href="#hero" class="social-link back-to-top" data-tactile aria-label="Back to top"
+                            title="Back to top">
+                            <span>Top ↑</span>
                         </a>
                     </div>
                 </footer>

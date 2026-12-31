@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="128" y2="128" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0d1330" />
+      <stop offset="100%" stop-color="#050714" />
+    </linearGradient>
+    <linearGradient id="frameGold" x1="12" y1="8" x2="116" y2="120" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#fef08a" />
+      <stop offset="45%" stop-color="#facc15" />
+      <stop offset="100%" stop-color="#b45309" />
+    </linearGradient>
+    <linearGradient id="electricBlue" x1="10" y1="20" x2="64" y2="108" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#4f6ef7" />
+      <stop offset="100%" stop-color="#22d3ee" />
+    </linearGradient>
+    <linearGradient id="crimsonEnergy" x1="64" y1="20" x2="118" y2="108" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#f43f5e" />
+      <stop offset="100%" stop-color="#9f1239" />
+    </linearGradient>
+    <linearGradient id="ropeGold" x1="12" y1="84" x2="116" y2="84" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ca8a04" />
+      <stop offset="50%" stop-color="#fef08a" />
+      <stop offset="100%" stop-color="#ca8a04" />
+    </linearGradient>
+    <linearGradient id="flagGold" x1="64" y1="22" x2="106" y2="62" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#fef08a" />
+      <stop offset="55%" stop-color="#facc15" />
+      <stop offset="100%" stop-color="#d97706" />
+    </linearGradient>
+    <clipPath id="badgeClip">
+      <polygon points="36,8 92,8 120,36 120,92 92,120 36,120 8,92 8,36" />
+    </clipPath>
+  </defs>
+
+  <!-- Outer Octagonal Esports Shield -->
+  <polygon points="36,8 92,8 120,36 120,92 92,120 36,120 8,92 8,36" fill="url(#bgGrad)" />
+
+  <!-- Split Electric Blue vs Crimson Energy Halves -->
+  <g clip-path="url(#badgeClip)">
+    <polygon points="8,8 72,8 54,120 8,120" fill="url(#electricBlue)" opacity="0.24" />
+    <polygon points="72,8 120,8 120,120 54,120" fill="url(#crimsonEnergy)" opacity="0.24" />
+    <!-- Diagonal Clash Beam -->
+    <polygon points="69,8 75,8 57,120 51,120" fill="#fef08a" opacity="0.22" />
+  </g>
+
+  <!-- Inner Electric Blue Rim -->
+  <polygon
+    points="39,14 89,14 114,39 114,89 89,114 39,114 14,89 14,39"
+    fill="none"
+    stroke="#4f6ef7"
+    stroke-width="2.5"
+    opacity="0.8"
+  />
+
+  <!-- Metallic Gold Outer Bevel Border -->
+  <polygon
+    points="36,8 92,8 120,36 120,92 92,120 36,120 8,92 8,36"
+    fill="none"
+    stroke="url(#frameGold)"
+    stroke-width="5"
+    stroke-linejoin="round"
+  />
+
+  <!-- Taut Tug-of-War Rope with Tension Glow -->
+  <path d="M 14 86 Q 64 81 114 86" stroke="#050714" stroke-width="14" stroke-linecap="round" />
+  <path d="M 14 86 Q 64 81 114 86" stroke="url(#ropeGold)" stroke-width="8.5" stroke-linecap="round" />
+  <path d="M 16 86 Q 64 81 112 86" stroke="#92400e" stroke-width="5.5" stroke-dasharray="6 7" stroke-linecap="round" opacity="0.7" />
+
+  <!-- Pull Force Chevrons (Left Electric Blue, Right Crimson) -->
+  <path d="M 32 75 L 22 86 L 32 97" stroke="#38bdf8" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M 96 75 L 106 86 L 96 97" stroke="#f43f5e" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
+
+  <!-- Central Victory Flagpole -->
+  <line x1="63" y1="84" x2="63" y2="23" stroke="#050714" stroke-width="9" stroke-linecap="round" />
+  <line x1="63" y1="84" x2="63" y2="23" stroke="#f8fafc" stroke-width="4.5" stroke-linecap="round" />
+
+  <!-- Dynamic Waving Championship Pennant Flag -->
+  <path
+    d="M 65 25 C 79 21 90 31 105 28 L 96 42 L 105 54 C 90 57 79 48 65 52 Z"
+    fill="url(#flagGold)"
+    stroke="#050714"
+    stroke-width="3"
+    stroke-linejoin="round"
+  />
+  <!-- Electric Blue & Crimson Speed Stripe on Flag -->
+  <path
+    d="M 67 34 C 78 32 87 38 97 37 L 93 43 C 85 44 77 39 67 41 Z"
+    fill="#4f6ef7"
+  />
+
+  <!-- Center Rope Knot Emblem & Flagpole Crown -->
+  <circle cx="63" cy="22" r="5" fill="#fef08a" stroke="#050714" stroke-width="2.2" />
+  <circle cx="63" cy="84" r="9" fill="#facc15" stroke="#050714" stroke-width="3" />
+  <circle cx="63" cy="84" r="4" fill="#4f6ef7" />
+</svg>
