@@ -56,6 +56,14 @@
     --drawer-scrim: rgba(8, 8, 7, 0.72);
     --drawer-shadow: -16px 0 40px rgba(0, 0, 0, 0.65);
 
+    /* Cinematic Optical Atmosphere */
+    --cinema-keylight: rgba(232, 93, 53, 0.085);
+    --cinema-rimlight: rgba(212, 162, 76, 0.055);
+    --cinema-vignette: rgba(4, 4, 3, 0.68);
+    --film-grain-opacity: 0.042;
+    --hero-title-end: #b7b2a6;
+    --plate-vignette: rgba(8, 8, 7, 0.52);
+
     /* Typography — Architectural Display Sans + Editorial Serif + Technical Mono */
     --font-sans: 'Space Grotesk', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
     --font-serif: 'Newsreader', Georgia, 'Times New Roman', serif;
@@ -66,8 +74,8 @@
     --text-base: 1rem;
     --text-lg: 1.125rem;
     --text-xl: 1.375rem;
-    --text-2xl: clamp(1.85rem, 3.6vw, 2.65rem);
-    --text-hero: clamp(2.75rem, 6.8vw, 5.1rem);
+    --text-2xl: clamp(1.95rem, 3.8vw, 2.85rem);
+    --text-hero: clamp(3.15rem, 8vw, 6.2rem);
 
     /* Spacing Scale (8px architectural rhythm) */
     --space-xs: 4px;
@@ -141,6 +149,14 @@
     --card-specular: rgba(20, 20, 18, 0.04);
     --drawer-scrim: rgba(20, 20, 18, 0.42);
     --drawer-shadow: -16px 0 40px rgba(20, 20, 18, 0.16);
+
+    /* Cinematic Optical Atmosphere (Light Archival) */
+    --cinema-keylight: rgba(200, 66, 27, 0.055);
+    --cinema-rimlight: rgba(143, 98, 20, 0.045);
+    --cinema-vignette: rgba(20, 20, 18, 0.075);
+    --film-grain-opacity: 0.032;
+    --hero-title-end: #4a4740;
+    --plate-vignette: rgba(20, 20, 18, 0.08);
 }
 
 *,
@@ -246,13 +262,28 @@ p {
     opacity: 0.85;
 }
 
-/* Subtle paper/carbon vignette — no neon blobs */
+/* Layered Cinematic Lighting & Optical Vignette */
 .ambient-surface {
     position: fixed;
     inset: 0;
     z-index: 0;
     pointer-events: none;
-    background: radial-gradient(ellipse 90% 55% at 50% 0%, var(--interactive-subtle), transparent 72%);
+    background:
+        radial-gradient(ellipse 68% 48% at 78% 12%, var(--cinema-keylight), transparent 70%),
+        radial-gradient(ellipse 55% 42% at 15% 78%, var(--cinema-rimlight), transparent 68%),
+        radial-gradient(ellipse 110% 100% at 50% 50%, transparent 56%, var(--cinema-vignette) 100%);
+}
+
+/* Subtle 35mm Film-Grain Overlay (CSP-safe inline SVG filter, zero data: URIs) */
+.film-grain {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 90;
+    pointer-events: none;
+    opacity: var(--film-grain-opacity);
+    mix-blend-mode: overlay;
 }
 
 /* Layout Containers */
@@ -283,39 +314,53 @@ p {
     transition: background-color var(--transition-base), border-color var(--transition-base), box-shadow var(--transition-base);
 }
 
-/* Reveal Animations */
+/* Cinematic Focus-Pull Reveal Animations */
 .reveal-element {
     opacity: 0;
-    transform: translateY(14px);
-    transition: opacity 0.5s cubic-bezier(0.22, 1, 0.36, 1),
-        transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+    transform: translateY(22px) scale(0.992);
+    filter: blur(4px);
+    transition: opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1),
+        transform 0.85s cubic-bezier(0.16, 1, 0.3, 1),
+        filter 0.85s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .reveal-element.active {
     opacity: 1;
-    transform: translateY(0);
+    transform: translateY(0) scale(1);
+    filter: blur(0);
 }
 
 .delay-1 {
-    transition-delay: 0.07s;
+    transition-delay: 0.1s;
 }
 
 .delay-2 {
-    transition-delay: 0.14s;
+    transition-delay: 0.2s;
 }
 
-/* Navigation */
+/* Navigation — Transparent over opening frame, crystallizes on scroll */
 .site-header {
     position: fixed;
     top: 0;
     left: 0;
     width: 100%;
     z-index: 100;
+    background: transparent;
+    backdrop-filter: blur(0px);
+    -webkit-backdrop-filter: blur(0px);
+    border-bottom: 1px solid transparent;
+    transition: background-color 320ms ease,
+        border-color 320ms ease,
+        backdrop-filter 320ms ease,
+        box-shadow 320ms ease;
+}
+
+.site-header.is-scrolled {
     background: var(--nav-bg);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-    border-bottom: 1px solid var(--border-subtle);
-    transition: background-color var(--transition-base), border-color var(--transition-base);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom-color: var(--border-subtle);
+    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.16);
 }
 
 .navbar {
@@ -610,10 +655,14 @@ p {
 .hero-title {
     font-size: var(--text-hero);
     font-weight: 700;
-    line-height: 0.96;
-    letter-spacing: -0.04em;
+    line-height: 0.94;
+    letter-spacing: -0.045em;
     color: var(--text-main);
-    margin-bottom: 14px;
+    background: linear-gradient(180deg, var(--text-main) 42%, var(--hero-title-end) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 16px;
 }
 
 .hero-subtitle {
@@ -695,19 +744,33 @@ p {
 
 .profile-frame {
     position: relative;
-    width: clamp(220px, 24vw, 286px);
+    width: clamp(224px, 25vw, 300px);
     aspect-ratio: 4 / 5;
     padding: 8px;
     background: var(--surface-1);
     border: 1px solid var(--border-strong);
     border-radius: var(--radius-xs);
     box-shadow: var(--shadow-portrait);
-    transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1), border-color var(--transition-base);
+    transition: transform 360ms cubic-bezier(0.22, 1, 0.36, 1), border-color var(--transition-base), box-shadow 360ms ease;
     will-change: transform;
+    overflow: hidden;
+}
+
+.profile-frame::after {
+    content: '';
+    position: absolute;
+    inset: 8px;
+    pointer-events: none;
+    background: linear-gradient(180deg, transparent 55%, rgba(10, 10, 9, 0.42) 100%);
+    transition: opacity 360ms ease;
 }
 
 .profile-frame:hover {
     border-color: var(--accent-signal-border);
+}
+
+.profile-frame:hover::after {
+    opacity: 0.65;
 }
 
 .frame-corner {
@@ -755,7 +818,13 @@ p {
     object-position: center top;
     border-radius: 1px;
     display: block;
-    filter: contrast(1.03) saturate(0.94);
+    filter: contrast(1.06) saturate(0.86);
+    transition: transform 650ms cubic-bezier(0.16, 1, 0.3, 1), filter 450ms ease;
+}
+
+.profile-frame:hover .profile-img {
+    transform: scale(1.03);
+    filter: contrast(1.04) saturate(1.02);
 }
 
 .portrait-caption {
@@ -765,9 +834,66 @@ p {
     gap: 12px;
     font-family: var(--font-mono);
     font-size: 0.6875rem;
-    letter-spacing: 0.06em;
+    letter-spacing: 0.08em;
     color: var(--text-muted);
     padding: 0 2px;
+}
+
+.caption-role {
+    color: var(--accent-signal);
+    opacity: 0.9;
+}
+
+/* Cinematic Scroll-Down Cue */
+.scroll-cue {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: clamp(28px, 4vh, 44px);
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    color: var(--text-muted);
+    opacity: 0.78;
+    transition: opacity 360ms ease, transform 360ms ease;
+}
+
+.scroll-cue.is-hidden {
+    opacity: 0;
+    transform: translateY(-6px);
+    pointer-events: none;
+}
+
+.scroll-cue-line {
+    position: relative;
+    width: 48px;
+    height: 1px;
+    background: var(--border-strong);
+    overflow: hidden;
+}
+
+.scroll-cue-line::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--accent-signal);
+    transform: translateX(-100%);
+    animation: scroll-cue-sweep 2.4s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
+
+@keyframes scroll-cue-sweep {
+    0% {
+        transform: translateX(-100%);
+    }
+
+    50% {
+        transform: translateX(0%);
+    }
+
+    100% {
+        transform: translateX(100%);
+    }
 }
 
 /* Architectural Studio Spec Strip */
@@ -943,10 +1069,10 @@ p {
     opacity: 1;
 }
 
-/* Bespoke Architectural Cover Plates */
+/* Bespoke Architectural Cover Plates with Per-Build Cinematic Mood */
 .card-plate {
     position: relative;
-    min-height: 168px;
+    min-height: 176px;
     background-color: var(--plate-bg);
     background-image:
         linear-gradient(to right, var(--plate-grid) 1px, transparent 1px),
@@ -957,8 +1083,50 @@ p {
     overflow: hidden;
 }
 
+.card-plate::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: radial-gradient(ellipse 95% 90% at 50% 50%, transparent 45%, var(--plate-vignette) 100%);
+}
+
+.plate-starchord {
+    background-image:
+        radial-gradient(ellipse 72% 72% at 50% 50%, rgba(232, 93, 53, 0.16), transparent 68%),
+        radial-gradient(ellipse 50% 45% at 75% 25%, rgba(212, 162, 76, 0.12), transparent 65%),
+        linear-gradient(to right, var(--plate-grid) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--plate-grid) 1px, transparent 1px);
+    background-size: 100% 100%, 100% 100%, 24px 24px, 24px 24px;
+}
+
+.plate-cyber {
+    background-image:
+        radial-gradient(ellipse 68% 68% at 50% 35%, rgba(212, 162, 76, 0.14), transparent 66%),
+        radial-gradient(ellipse 60% 50% at 20% 80%, rgba(148, 163, 184, 0.10), transparent 65%),
+        linear-gradient(to right, var(--plate-grid) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--plate-grid) 1px, transparent 1px);
+    background-size: 100% 100%, 100% 100%, 24px 24px, 24px 24px;
+}
+
+.plate-quest {
+    background-image:
+        radial-gradient(ellipse 70% 62% at 52% 45%, rgba(232, 93, 53, 0.14), transparent 66%),
+        linear-gradient(to right, var(--plate-grid) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--plate-grid) 1px, transparent 1px);
+    background-size: 100% 100%, 24px 24px, 24px 24px;
+}
+
+.plate-sams {
+    background-image:
+        radial-gradient(ellipse 70% 65% at 45% 55%, rgba(82, 196, 140, 0.12), transparent 66%),
+        linear-gradient(to right, var(--plate-grid) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--plate-grid) 1px, transparent 1px);
+    background-size: 100% 100%, 24px 24px, 24px 24px;
+}
+
 .project-card.is-featured .card-plate {
-    min-height: 260px;
+    min-height: 272px;
     border-bottom: none;
     border-right: 1px solid var(--border-subtle);
 }
@@ -968,11 +1136,11 @@ p {
     inset: 0;
     width: 100%;
     height: 100%;
-    transition: transform 500ms cubic-bezier(0.22, 1, 0.36, 1);
+    transition: transform 650ms cubic-bezier(0.16, 1, 0.3, 1), opacity 400ms ease;
 }
 
 .project-card:hover .plate-art {
-    transform: scale(1.03);
+    transform: scale(1.045);
 }
 
 .plate-overlay {
@@ -1135,13 +1303,15 @@ p {
 }
 
 .editorial-quote {
+    position: relative;
     font-family: var(--font-serif);
-    font-size: clamp(1.15rem, 1.8vw, 1.35rem);
+    font-size: clamp(1.2rem, 1.9vw, 1.45rem);
     font-style: italic;
     line-height: 1.5;
     color: var(--text-main);
     border-left: 2px solid var(--accent-signal);
-    padding: 6px 0 6px 18px;
+    background: linear-gradient(90deg, var(--accent-signal-soft), transparent 72%);
+    padding: 12px 16px 12px 20px;
     margin-bottom: var(--space-xl);
 }
 
@@ -1178,8 +1348,17 @@ p {
 }
 
 .discipline-row {
-    padding: 16px 0;
+    position: relative;
+    padding: 16px 12px 16px 14px;
+    margin: 0 -12px;
     border-bottom: 1px solid var(--border-subtle);
+    border-radius: var(--radius-xs);
+    transition: background-color var(--transition-fast), transform var(--transition-base);
+}
+
+.discipline-row:hover {
+    background: var(--interactive-subtle);
+    transform: translateX(4px);
 }
 
 .discipline-row:first-child {
@@ -1477,6 +1656,11 @@ p {
     letter-spacing: 0.08em;
     color: var(--text-secondary);
     margin-bottom: 8px;
+    transition: color var(--transition-fast);
+}
+
+.form-group:focus-within label {
+    color: var(--accent-signal);
 }
 
 input,
@@ -1809,11 +1993,23 @@ textarea {
     .reveal-element {
         opacity: 1;
         transform: none;
+        filter: none;
         transition: none;
     }
 
-    .spatial-canvas {
+    .spatial-canvas,
+    .film-grain {
         display: none;
+    }
+
+    .scroll-cue-line::after {
+        animation: none;
+        transform: none;
+    }
+
+    .profile-frame:hover .profile-img,
+    .discipline-row:hover {
+        transform: none;
     }
 
     .project-card::before {

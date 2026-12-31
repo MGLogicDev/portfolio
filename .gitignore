@@ -1,2 +1,8 @@
 *~
 .DS_Store
+.agents/
+.env
+.env.*
+*.pem
+*.key
+*.log

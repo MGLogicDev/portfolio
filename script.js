@@ -105,7 +105,7 @@
         return () => window.cancelAnimationFrame(rafId);
     };
 
-    // Subtle Architectural Drafting Grid Canvas (replaces generic floating particle web)
+    // Cinematic Architectural Drafting Grid + Damped Volumetric Key-Light Canvas
     const initSpatialCanvas = (prefersReducedMotion) => {
         const canvas = document.getElementById('spatialCanvas');
         if (!canvas || prefersReducedMotion) return;
@@ -116,10 +116,10 @@
         let height = 0;
         let dpr = 1;
         let rafId = 0;
-        let dirty = true;
 
-        const pointer = { x: -9999, y: -9999, active: false };
-        const GRID_STEP = 44;
+        const target = { x: -9999, y: -9999, active: false };
+        const light = { x: -9999, y: -9999, intensity: 0 };
+        const GRID_STEP = 48;
 
         const resize = () => {
             dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -128,30 +128,49 @@
             canvas.width = Math.floor(width * dpr);
             canvas.height = Math.floor(height * dpr);
             ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-            dirty = true;
         };
 
         const render = () => {
             rafId = 0;
-            if (!dirty) return;
-            dirty = false;
             ctx.clearRect(0, 0, width, height);
 
+            const targetIntensity = target.active ? 1 : 0;
+            if (target.active) {
+                if (light.x < -1000) {
+                    light.x = target.x;
+                    light.y = target.y;
+                } else {
+                    light.x += (target.x - light.x) * 0.14;
+                    light.y += (target.y - light.y) * 0.14;
+                }
+            }
+            light.intensity += (targetIntensity - light.intensity) * 0.1;
+
             const isLight = document.documentElement.getAttribute('data-theme') === 'light';
-            const baseDot = isLight ? 'rgba(20, 20, 18, 0.11)' : 'rgba(243, 241, 234, 0.09)';
+            const baseDot = isLight ? 'rgba(20, 20, 18, 0.10)' : 'rgba(243, 241, 234, 0.08)';
             const accentRgb = isLight ? '200, 66, 27' : '232, 93, 53';
+
+            // Soft damped studio spotlight following pointer
+            if (light.intensity > 0.01) {
+                const halo = ctx.createRadialGradient(light.x, light.y, 0, light.x, light.y, 320);
+                const haloAlpha = (isLight ? 0.055 : 0.075) * light.intensity;
+                halo.addColorStop(0, `rgba(${accentRgb}, ${haloAlpha.toFixed(4)})`);
+                halo.addColorStop(1, `rgba(${accentRgb}, 0)`);
+                ctx.fillStyle = halo;
+                ctx.fillRect(0, 0, width, height);
+            }
 
             for (let x = GRID_STEP / 2; x < width; x += GRID_STEP) {
                 for (let y = GRID_STEP / 2; y < height; y += GRID_STEP) {
-                    let radius = 0.85;
+                    let radius = 0.8;
                     let fill = baseDot;
 
-                    if (pointer.active) {
-                        const dist = Math.hypot(pointer.x - x, pointer.y - y);
-                        if (dist < 140) {
-                            const t = 1 - dist / 140;
-                            radius = 0.85 + t * 1.15;
-                            fill = `rgba(${accentRgb}, ${(0.14 + t * 0.42).toFixed(3)})`;
+                    if (light.intensity > 0.01) {
+                        const dist = Math.hypot(light.x - x, light.y - y);
+                        if (dist < 170) {
+                            const t = (1 - dist / 170) * light.intensity;
+                            radius = 0.8 + t * 1.15;
+                            fill = `rgba(${accentRgb}, ${(0.12 + t * 0.44).toFixed(3)})`;
                         }
                     }
 
@@ -159,10 +178,17 @@
                     ctx.fillRect(x - radius, y - radius, radius * 2, radius * 2);
                 }
             }
+
+            // Keep animating only while damped spotlight is still settling
+            const dx = target.active ? Math.abs(target.x - light.x) : 0;
+            const dy = target.active ? Math.abs(target.y - light.y) : 0;
+            const di = Math.abs(targetIntensity - light.intensity);
+            if (dx > 0.4 || dy > 0.4 || di > 0.005) {
+                rafId = window.requestAnimationFrame(render);
+            }
         };
 
         const scheduleRender = () => {
-            dirty = true;
             if (!rafId) {
                 rafId = window.requestAnimationFrame(render);
             }
@@ -177,14 +203,15 @@
         }, { passive: true });
 
         window.addEventListener('pointermove', (e) => {
-            pointer.x = e.clientX;
-            pointer.y = e.clientY;
-            pointer.active = true;
+            if (e.pointerType === 'touch') return;
+            target.x = e.clientX;
+            target.y = e.clientY;
+            target.active = true;
             scheduleRender();
         }, { passive: true });
 
         window.addEventListener('pointerleave', () => {
-            pointer.active = false;
+            target.active = false;
             scheduleRender();
         });
 
@@ -936,13 +963,23 @@
             });
         });
 
-        // Throttled Scroll-Spy & Scroll Progress Hairline
+        // Throttled Scroll-Spy, Cinematic Header State & Scroll Progress Hairline
+        const siteHeader = document.querySelector('.site-header');
         const scrollProgress = document.getElementById('scrollProgress');
+        const scrollCue = document.querySelector('.scroll-cue');
         let isScrolling = false;
         const updateActiveNav = () => {
+            const y = window.scrollY;
+            if (siteHeader) {
+                siteHeader.classList.toggle('is-scrolled', y > 24);
+            }
+            if (scrollCue) {
+                scrollCue.classList.toggle('is-hidden', y > 72);
+            }
+
             let current = sections[0]?.getAttribute('id') || '';
             sections.forEach((section) => {
-                if (window.scrollY >= section.offsetTop - 120) {
+                if (y >= section.offsetTop - 120) {
                     current = section.getAttribute('id');
                 }
             });
@@ -953,7 +990,7 @@
 
             if (scrollProgress) {
                 const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-                const progress = Math.min(Math.max(window.scrollY / maxScroll, 0), 1);
+                const progress = Math.min(Math.max(y / maxScroll, 0), 1);
                 scrollProgress.style.transform = `scaleX(${progress.toFixed(4)})`;
             }
 
@@ -1013,6 +1050,29 @@
                     return;
                 }
 
+                // Reject whitespace-only submissions
+                const requiredFields = contactForm.querySelectorAll('input[required], textarea[required]');
+                for (const field of requiredFields) {
+                    if (!field.value || field.value.trim().length === 0) {
+                        field.focus();
+                        setStatus(formStatus, 'error', createSpriteIcon('icon-info'), 'Please enter valid text in all fields.');
+                        return;
+                    }
+                }
+
+                // Verify form endpoint remains restricted to Formspree HTTPS
+                let actionUrl;
+                try {
+                    actionUrl = new URL(contactForm.action);
+                } catch {
+                    setStatus(formStatus, 'error', createSpriteIcon('icon-info'), 'Invalid form endpoint.');
+                    return;
+                }
+                if (actionUrl.protocol !== 'https:' || actionUrl.origin !== 'https://formspree.io') {
+                    setStatus(formStatus, 'error', createSpriteIcon('icon-info'), 'Blocked untrusted form destination.');
+                    return;
+                }
+
                 if (submitLabel) submitLabel.textContent = 'Sending…';
                 submitBtn.disabled = true;
 
@@ -1021,7 +1081,7 @@
                 const timeoutId = setTimeout(() => controller.abort(), 15000);
 
                 try {
-                    const response = await fetch(contactForm.action, {
+                    const response = await fetch(actionUrl.href, {
                         method: 'POST',
                         body: formData,
                         headers: { Accept: 'application/json' },
