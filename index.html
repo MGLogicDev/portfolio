@@ -668,18 +668,11 @@
                 </article>
 
                 <article class="project-card reveal-element delay-2" data-project-id="sams" data-category="tool">
-                    <div class="card-plate plate-sams" aria-hidden="true">
-                        <svg class="plate-art" viewBox="0 0 420 170" preserveAspectRatio="xMidYMid slice">
-                            <g stroke="currentColor" fill="none" stroke-width="1">
-                                <rect x="46" y="30" width="328" height="110" rx="3" opacity="0.28" />
-                                <line x1="46" y1="54" x2="374" y2="54" opacity="0.22" />
-                                <polyline points="72,84 86,94 72,104" stroke-width="1.5" opacity="0.7" />
-                                <line x1="98" y1="94" x2="210" y2="94" stroke-width="1.5" opacity="0.45" />
-                                <line x1="72" y1="118" x2="288" y2="118" stroke-dasharray="4 4" opacity="0.25" />
-                            </g>
-                            <rect x="218" y="88" width="7" height="12" fill="var(--accent-signal)" />
-                        </svg>
-                        <div class="plate-overlay">
+                    <div class="card-plate has-banner plate-sams">
+                        <img src="Resources/sams-banner.jpg"
+                            alt="SAMS architectural studio podium and schedule grid banner" class="plate-banner"
+                            width="1280" height="720" loading="lazy" decoding="async">
+                        <div class="plate-overlay" aria-hidden="true">
                             <span class="plate-code">BUILD 05</span>
                             <span class="plate-genre">TERMINAL UTILITY</span>
                         </div>
@@ -707,7 +700,11 @@
                                 </button>
                             </div>
                         </div>
-                        <h3 class="card-title">SAMS</h3>
+                        <div class="card-title-row">
+                            <img src="Resources/sams-icon.svg" alt="" class="card-logo" width="34" height="34"
+                                aria-hidden="true">
+                            <h3 class="card-title">SAMS</h3>
+                        </div>
                         <p class="card-desc">Quiet, dependable speaker scheduling—crafted for clarity and speed at the
                             terminal.</p>
                         <div id="details-sams" class="card-expand-panel" aria-hidden="true">
