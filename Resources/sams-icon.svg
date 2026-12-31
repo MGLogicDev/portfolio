@@ -1,25 +1,30 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
   <defs>
-    <linearGradient id="sams-bg" x1="6" y1="4" x2="58" y2="60" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#1c1b18" />
-      <stop offset="100%" stop-color="#0e0e0d" />
-    </linearGradient>
-    <linearGradient id="sams-amber" x1="12" y1="12" x2="52" y2="52" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#f5d08a" />
-      <stop offset="55%" stop-color="#d4a24c" />
-      <stop offset="100%" stop-color="#e85d35" />
+    <radialGradient id="cli-bg" cx="50%" cy="35%" r="70%">
+      <stop offset="0%" stop-color="#1E1A16"/>
+      <stop offset="100%" stop-color="#0E0D0C"/>
+    </radialGradient>
+    <linearGradient id="cli-gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F0D8A8"/>
+      <stop offset="50%" stop-color="#D4AF72"/>
+      <stop offset="100%" stop-color="#9C743A"/>
     </linearGradient>
   </defs>
-  <rect width="64" height="64" rx="14" fill="url(#sams-bg)" />
-  <rect x="2" y="2" width="60" height="60" rx="12" stroke="url(#sams-amber)" stroke-opacity="0.38" stroke-width="1.25" />
-  <!-- Architectural Calendar / Schedule Frame -->
-  <rect x="13" y="16" width="38" height="34" rx="5" stroke="url(#sams-amber)" stroke-width="2" />
-  <line x1="13" y1="25" x2="51" y2="25" stroke="url(#sams-amber)" stroke-opacity="0.55" stroke-width="1.5" />
-  <line x1="23" y1="12" x2="23" y2="19" stroke="#f3f1ea" stroke-width="2.2" stroke-linecap="round" />
-  <line x1="41" y1="12" x2="41" y2="19" stroke="#f3f1ea" stroke-width="2.2" stroke-linecap="round" />
-  <!-- Minimalist Podium / Microphone Motif Inside Grid -->
-  <rect x="28.5" y="29" width="7" height="10.5" rx="3.5" fill="#f3f1ea" />
-  <path d="M24.5 36.5 C24.5 40.6, 27.8 43.5, 32 43.5 C36.2 43.5, 39.5 40.6, 39.5 36.5" stroke="url(#sams-amber)" stroke-width="2" stroke-linecap="round" />
-  <line x1="32" y1="43.5" x2="32" y2="46.5" stroke="#f3f1ea" stroke-width="2" stroke-linecap="round" />
-  <line x1="27.5" y1="46.5" x2="36.5" y2="46.5" stroke="#f3f1ea" stroke-width="2" stroke-linecap="round" />
+  <!-- Terminal Console Frame -->
+  <rect width="512" height="512" rx="88" fill="url(#cli-bg)"/>
+  <rect x="28" y="28" width="456" height="456" rx="64" fill="none" stroke="url(#cli-gold)" stroke-width="6" opacity="0.45"/>
+  <!-- Console Header Chrome -->
+  <line x1="28" y1="108" x2="484" y2="108" stroke="url(#cli-gold)" stroke-width="5" opacity="0.35"/>
+  <circle cx="78" cy="68" r="10" fill="#D4AF72" opacity="0.75"/>
+  <circle cx="114" cy="68" r="10" fill="#D4AF72" opacity="0.45"/>
+  <circle cx="150" cy="68" r="10" fill="#52C48C" opacity="0.85"/>
+  <!-- Terminal Prompt Chevron (Left) -->
+  <polyline points="86,210 148,262 86,314" fill="none" stroke="#52C48C" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Matching SAMS Geometric Stage Microphone (Right-Center) -->
+  <rect x="256" y="156" width="68" height="134" rx="34" fill="url(#cli-gold)"/>
+  <path d="M234 266 A56 56 0 0 0 346 266" fill="none" stroke="url(#cli-gold)" stroke-width="14" stroke-linecap="round"/>
+  <line x1="290" y1="322" x2="290" y2="366" stroke="url(#cli-gold)" stroke-width="14" stroke-linecap="round"/>
+  <line x1="248" y1="366" x2="332" y2="366" stroke="url(#cli-gold)" stroke-width="14" stroke-linecap="round"/>
+  <!-- Terminal Underscore Cursor -->
+  <line x1="158" y1="366" x2="216" y2="366" stroke="#52C48C" stroke-width="18" stroke-linecap="round"/>
 </svg>

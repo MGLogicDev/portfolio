@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="35%" r="70%">
+      <stop offset="0%" stop-color="#221B16"/>
+      <stop offset="100%" stop-color="#120F0D"/>
+    </radialGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F0D8A8"/>
+      <stop offset="50%" stop-color="#D4AF72"/>
+      <stop offset="100%" stop-color="#9C743A"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
+  <rect x="28" y="28" width="456" height="456" rx="90" fill="none" stroke="url(#gold)" stroke-width="4" opacity="0.35"/>
+  <!-- Outer acoustic soundwave arcs -->
+  <path d="M132 184 A148 148 0 0 0 132 328" fill="none" stroke="url(#gold)" stroke-width="14" stroke-linecap="round" opacity="0.55"/>
+  <path d="M380 184 A148 148 0 0 1 380 328" fill="none" stroke="url(#gold)" stroke-width="14" stroke-linecap="round" opacity="0.55"/>
+  <!-- Inner acoustic soundwave arcs -->
+  <path d="M174 208 A98 98 0 0 0 174 304" fill="none" stroke="url(#gold)" stroke-width="14" stroke-linecap="round" opacity="0.85"/>
+  <path d="M338 208 A98 98 0 0 1 338 304" fill="none" stroke="url(#gold)" stroke-width="14" stroke-linecap="round" opacity="0.85"/>
+  <!-- Minimalist geometric stage microphone capsule -->
+  <rect x="220" y="138" width="72" height="148" rx="36" fill="url(#gold)"/>
+  <!-- Stage arc cradle -->
+  <path d="M196 258 A60 60 0 0 0 316 258" fill="none" stroke="url(#gold)" stroke-width="14" stroke-linecap="round"/>
+  <!-- Stand & stage horizon base -->
+  <line x1="256" y1="318" x2="256" y2="366" stroke="url(#gold)" stroke-width="14" stroke-linecap="round"/>
+  <line x1="210" y1="366" x2="302" y2="366" stroke="url(#gold)" stroke-width="14" stroke-linecap="round"/>
+</svg>

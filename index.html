@@ -403,7 +403,7 @@
                         <h2 id="projects-heading" class="section-title">Shipped Works</h2>
                         <span class="section-count" title="Visible builds — drag grip handles to reorder"
                             aria-label="Visible projects">
-                            <span id="projectCountNumber" data-rolling-number="5">5</span>
+                            <span id="projectCountNumber" data-rolling-number="6">6</span>
                         </span>
                     </div>
                 </div>
@@ -420,11 +420,11 @@
             </div>
 
             <div class="projects-grid" id="projectsGrid" aria-label="Reorderable project cards">
-                <article class="project-card is-featured reveal-element" data-project-id="lumiere" data-category="web">
+                <article class="project-card reveal-element" data-project-id="lumiere" data-category="web">
                     <div class="card-plate has-banner plate-lumiere">
                         <img src="Resources/lumiere-hero-banner.jpg"
                             alt="Lumière digital photography gallery architectural hall banner" class="plate-banner"
-                            loading="lazy" decoding="async">
+                            width="1280" height="720" loading="lazy" decoding="async">
                         <div class="plate-overlay" aria-hidden="true">
                             <span class="plate-code">BUILD 01</span>
                             <span class="plate-genre">DIGITAL ART GALLERY</span>
@@ -481,15 +481,76 @@
                     </div>
                 </article>
 
+                <article class="project-card reveal-element delay-1" data-project-id="sams-web" data-category="web">
+                    <div class="card-plate has-banner plate-sams">
+                        <img src="Resources/sams-web-banner.jpg"
+                            alt="SAMS Web App floating glass schedule interface and golden stage microphone banner"
+                            class="plate-banner" width="1280" height="720" loading="lazy" decoding="async">
+                        <div class="plate-overlay" aria-hidden="true">
+                            <span class="plate-code">BUILD 02</span>
+                            <span class="plate-genre">SCHEDULING WEB APP</span>
+                        </div>
+                    </div>
+
+                    <div class="card-body">
+                        <div class="card-meta">
+                            <span class="card-type type-web">Web App</span>
+                            <div class="card-meta-right">
+                                <span class="card-year" title="Released 2026">
+                                    <span data-rolling-number="2026">2026</span>
+                                </span>
+                                <button type="button" class="info-btn card-expand-btn" data-tactile
+                                    aria-label="Toggle details for SAMS Web App" aria-expanded="false"
+                                    aria-controls="details-sams-web" title="Build notes">
+                                    <svg class="icon" aria-hidden="true">
+                                        <use href="#icon-info" />
+                                    </svg>
+                                </button>
+                                <button type="button" class="drag-handle" aria-label="Drag to reorder SAMS Web App"
+                                    title="Drag to reorder">
+                                    <svg class="icon" aria-hidden="true">
+                                        <use href="#icon-grip" />
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="card-title-row">
+                            <img src="Resources/sams-web-icon.svg" alt="" class="card-logo" width="34" height="34"
+                                aria-hidden="true">
+                            <h3 class="card-title">SAMS Web App</h3>
+                        </div>
+                        <p class="card-desc">The modern web evolution of SAMS—real-time speaker scheduling, bookings,
+                            and reminders in the browser.</p>
+                        <div id="details-sams-web" class="card-expand-panel" aria-hidden="true">
+                            <div class="card-expand-inner">
+                                <p class="card-expand-copy">Updated full-stack web edition of the Speakership
+                                    Appointment Management System—bringing cloud sync, responsive calendar workflows,
+                                    and PWA support to the original C# CLI tool.</p>
+                            </div>
+                        </div>
+                        <div class="card-footer">
+                            <p class="card-stack">React · TypeScript · Firebase</p>
+                            <a href="https://sams-mglogicdev.web.app/" target="_blank" rel="noopener noreferrer"
+                                class="card-link" data-tactile
+                                aria-label="Open SAMS Web App live site (opens in new tab)" title="Open SAMS Web App">
+                                <span>Open App</span>
+                                <svg class="icon icon-xs" aria-hidden="true">
+                                    <use href="#icon-arrow-up-right" />
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+                </article>
+
                 <article class="project-card reveal-element delay-1" data-project-id="starchord" data-category="game">
                     <div class="card-plate has-banner has-emblem plate-starchord">
                         <img src="Resources/starchord-banner.jpg"
                             alt="STARCHORD celestial astral observatory with floating arcane cards" class="plate-banner"
-                            loading="lazy" decoding="async">
+                            width="1280" height="720" loading="lazy" decoding="async">
                         <img src="Resources/tcg-wordlogo.png" alt="STARCHORD title wordmark" class="plate-wordlogo"
                             loading="lazy" decoding="async">
                         <div class="plate-overlay" aria-hidden="true">
-                            <span class="plate-code">BUILD 02</span>
+                            <span class="plate-code">BUILD 03</span>
                             <span class="plate-genre">WEB TRADING CARD GAME</span>
                         </div>
                     </div>
@@ -549,7 +610,7 @@
                             alt="Quest of the Flag live multiplayer trivia tug-of-war arena banner" class="plate-banner"
                             loading="lazy" decoding="async">
                         <div class="plate-overlay" aria-hidden="true">
-                            <span class="plate-code">BUILD 03</span>
+                            <span class="plate-code">BUILD 04</span>
                             <span class="plate-genre">1V1 TERRITORY QUIZ</span>
                         </div>
                     </div>
@@ -613,7 +674,7 @@
                         <img src="Resources/Banner.png_no_bg.png" alt="Cyber Defender pixel ribbon banner"
                             class="plate-wordlogo plate-wordlogo-wide" loading="lazy" decoding="async">
                         <div class="plate-overlay" aria-hidden="true">
-                            <span class="plate-code">BUILD 04</span>
+                            <span class="plate-code">BUILD 05</span>
                             <span class="plate-genre">DESKTOP CARD COMBAT</span>
                         </div>
                     </div>
@@ -673,7 +734,7 @@
                             alt="SAMS architectural studio podium and schedule grid banner" class="plate-banner"
                             width="1280" height="720" loading="lazy" decoding="async">
                         <div class="plate-overlay" aria-hidden="true">
-                            <span class="plate-code">BUILD 05</span>
+                            <span class="plate-code">BUILD 06</span>
                             <span class="plate-genre">TERMINAL UTILITY</span>
                         </div>
                     </div>
