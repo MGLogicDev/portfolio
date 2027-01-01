@@ -280,8 +280,8 @@
         });
     };
 
-    // Interactive Project Discipline Filter (FLIP animation + live RollingNumber update)
-    const initProjectFilters = (rollingCounters, prefersReducedMotion) => {
+    // Interactive Project Discipline Filter (FLIP animation + live RollingNumber update + carousel sync)
+    const initProjectFilters = (rollingCounters, prefersReducedMotion, onFilterChange) => {
         const filterBtns = document.querySelectorAll('.filter-btn');
         const grid = document.getElementById('projectsGrid');
         const countEl = document.getElementById('projectCountNumber');
@@ -316,6 +316,10 @@
                     countInstance.setValue(visibleCount);
                 } else if (countEl) {
                     countEl.textContent = String(visibleCount);
+                }
+
+                if (onFilterChange) {
+                    onFilterChange(true);
                 }
 
                 if (prefersReducedMotion) return;
@@ -365,7 +369,6 @@
         const cards = document.querySelectorAll('.project-card');
         cards.forEach((card) => {
             card.addEventListener('pointermove', (e) => {
-                if (card.classList.contains('is-dragging')) return;
                 const rect = card.getBoundingClientRect();
                 const x = e.clientX - rect.left;
                 const y = e.clientY - rect.top;
@@ -378,7 +381,6 @@
             });
 
             card.addEventListener('pointerleave', () => {
-                if (card.classList.contains('is-dragging')) return;
                 card.style.transform = '';
             });
         });
@@ -481,7 +483,7 @@
             'touchstart',
             (e) => {
                 if (refreshing || window.scrollY > 0 || e.touches.length !== 1) return;
-                if (e.target.closest('.drag-handle, input, textarea, button')) return;
+                if (e.target.closest('input, textarea, button')) return;
                 startY = e.touches[0].clientY;
                 pulling = true;
                 currentDisplacement = 0;
@@ -655,145 +657,102 @@
         return instances;
     };
 
-    // 4. Card-Like Drag-to-Reorder (scale 1.05 + z-index + shadow + FLIP sibling spring)
-    const initCardReorder = (prefersReducedMotion) => {
+    // 4. Desktop Project Carousel (horizontal scroll-snap on >900px; untouched vertical grid on <=900px)
+    const initProjectCarousel = (prefersReducedMotion) => {
         const grid = document.getElementById('projectsGrid');
-        if (!grid) return;
+        const controls = document.getElementById('carouselControls');
+        const prevBtn = document.getElementById('carouselPrev');
+        const nextBtn = document.getElementById('carouselNext');
+        const statusEl = document.getElementById('carouselStatus');
+        const progressFill = document.getElementById('carouselProgressFill');
+        if (!grid || !controls || !prevBtn || !nextBtn) return () => {};
 
-        let draggedCard = null;
-        let pointerId = null;
-        let startX = 0;
-        let startY = 0;
-        let lastDx = 0;
-        let lastDy = 0;
+        const isDesktopCarousel = () => window.innerWidth > 900;
 
-        const animateFlipSiblings = (mutateDom) => {
-            const cards = Array.from(grid.querySelectorAll('.project-card'));
-            const firstRects = new Map(cards.map((c) => [c, c.getBoundingClientRect()]));
+        const getVisibleCards = () =>
+            Array.from(grid.querySelectorAll('.project-card:not(.is-filtered-out)'));
 
-            mutateDom();
-
-            if (prefersReducedMotion) return;
-
-            cards.forEach((card) => {
-                if (card === draggedCard) return;
-                const first = firstRects.get(card);
-                const last = card.getBoundingClientRect();
-                const dx = first.left - last.left;
-                const dy = first.top - last.top;
-                if (Math.abs(dx) < 0.5 && Math.abs(dy) < 0.5) return;
-
-                card.style.transition = 'none';
-                card.style.transform = `translate3d(${dx}px, ${dy}px, 0)`;
-
-                window.requestAnimationFrame(() => {
-                    card.style.transition = 'transform 320ms cubic-bezier(0.22, 1, 0.36, 1)';
-                    card.style.transform = 'translate3d(0, 0, 0)';
-                });
-
-                const cleanup = () => {
-                    card.style.transition = '';
-                    card.style.transform = '';
-                };
-                card.addEventListener('transitionend', cleanup, { once: true });
-            });
+        const getStepWidth = () => {
+            const first = getVisibleCards()[0];
+            if (!first) return grid.clientWidth * 0.5;
+            const style = window.getComputedStyle(grid);
+            const gap = parseFloat(style.columnGap || style.gap || '24') || 24;
+            return first.getBoundingClientRect().width + gap;
         };
 
-        grid.addEventListener('pointerdown', (e) => {
-            const handle = e.target.closest('.drag-handle');
-            if (!handle) return;
-            const card = handle.closest('.project-card');
-            if (!card) return;
-
-            e.preventDefault();
-            draggedCard = card;
-            pointerId = e.pointerId;
-            startX = e.clientX;
-            startY = e.clientY;
-            lastDx = 0;
-            lastDy = 0;
-
-            handle.setPointerCapture(pointerId);
-            card.classList.add('is-dragging');
-            card.style.transform = prefersReducedMotion
-                ? 'translate3d(0, 0, 0)'
-                : 'translate3d(0, 0, 0) scale(1.05)';
-        });
-
-        grid.addEventListener('pointermove', (e) => {
-            if (!draggedCard || e.pointerId !== pointerId) return;
-
-            lastDx = e.clientX - startX;
-            lastDy = e.clientY - startY;
-            const scaleExpr = prefersReducedMotion ? '' : ' scale(1.05)';
-            draggedCard.style.transform = `translate3d(${lastDx}px, ${lastDy}px, 0)${scaleExpr}`;
-
-            const siblings = Array.from(grid.querySelectorAll('.project-card')).filter(
-                (c) => c !== draggedCard
-            );
-
-            for (const target of siblings) {
-                const rect = target.getBoundingClientRect();
-                const insideX = e.clientX >= rect.left && e.clientX <= rect.right;
-                const insideY = e.clientY >= rect.top && e.clientY <= rect.bottom;
-                if (!insideX || !insideY) continue;
-
-                const draggedRectBefore = draggedCard.getBoundingClientRect();
-                const allCards = Array.from(grid.children);
-                const draggedIdx = allCards.indexOf(draggedCard);
-                const targetIdx = allCards.indexOf(target);
-
-                animateFlipSiblings(() => {
-                    if (draggedIdx < targetIdx) {
-                        grid.insertBefore(draggedCard, target.nextSibling);
-                    } else {
-                        grid.insertBefore(draggedCard, target);
-                    }
-                });
-
-                const draggedRectAfter = draggedCard.getBoundingClientRect();
-                startX += draggedRectAfter.left - draggedRectBefore.left;
-                startY += draggedRectAfter.top - draggedRectBefore.top;
-                lastDx = e.clientX - startX;
-                lastDy = e.clientY - startY;
-                draggedCard.style.transform = `translate3d(${lastDx}px, ${lastDy}px, 0)${scaleExpr}`;
-                break;
-            }
-        });
-
-        const endDrag = (e) => {
-            if (!draggedCard || (pointerId !== null && e.pointerId !== pointerId)) return;
-            const card = draggedCard;
-            draggedCard = null;
-            pointerId = null;
-
-            if (prefersReducedMotion) {
-                card.classList.remove('is-dragging');
-                card.style.transform = '';
-                return;
+        const syncControls = (resetScroll = false) => {
+            if (resetScroll && isDesktopCarousel()) {
+                grid.scrollTo({ left: 0, behavior: prefersReducedMotion ? 'auto' : 'smooth' });
             }
 
-            const releaseDx = lastDx;
-            const releaseDy = lastDy;
-            animateSpring({
-                from: 1,
-                to: 0,
-                stiffness: 460,
-                damping: 30,
-                mass: 0.85,
-                onUpdate: (t) => {
-                    const scale = 1 + 0.05 * t;
-                    card.style.transform = `translate3d(${(releaseDx * t).toFixed(2)}px, ${(releaseDy * t).toFixed(2)}px, 0) scale(${scale.toFixed(4)})`;
-                },
-                onComplete: () => {
-                    card.classList.remove('is-dragging');
-                    card.style.transform = '';
+            const visible = getVisibleCards();
+            const total = visible.length;
+            const maxScroll = Math.max(0, grid.scrollWidth - grid.clientWidth);
+            const canScroll = isDesktopCarousel() && maxScroll > 4;
+
+            controls.classList.toggle('is-static', !canScroll);
+            prevBtn.disabled = !canScroll || grid.scrollLeft <= 2;
+            nextBtn.disabled = !canScroll || grid.scrollLeft >= maxScroll - 2;
+
+            if (progressFill) {
+                const ratio = !canScroll
+                    ? 1
+                    : Math.min(1, Math.max(0.15, (grid.scrollLeft + grid.clientWidth) / Math.max(1, grid.scrollWidth)));
+                progressFill.style.transform = `scaleX(${ratio.toFixed(4)})`;
+            }
+
+            if (statusEl) {
+                if (total === 0) {
+                    statusEl.textContent = '00 / 00';
+                } else {
+                    const step = Math.max(1, getStepWidth());
+                    const currentIdx = Math.min(total, Math.floor(grid.scrollLeft / step + 0.5) + 1);
+                    const pad = (n) => String(n).padStart(2, '0');
+                    statusEl.textContent = `${pad(currentIdx)} / ${pad(total)}`;
                 }
+            }
+        };
+
+        const scrollByStep = (direction) => {
+            if (!isDesktopCarousel()) return;
+            getVisibleCards().forEach((c) => c.classList.add('active'));
+            const step = getStepWidth();
+            grid.scrollBy({
+                left: direction * step,
+                behavior: prefersReducedMotion ? 'auto' : 'smooth'
             });
         };
 
-        grid.addEventListener('pointerup', endDrag);
-        grid.addEventListener('pointercancel', endDrag);
+        prevBtn.addEventListener('click', () => scrollByStep(-1));
+        nextBtn.addEventListener('click', () => scrollByStep(1));
+
+        grid.addEventListener('keydown', (e) => {
+            if (!isDesktopCarousel()) return;
+            if (e.key === 'ArrowRight') {
+                e.preventDefault();
+                scrollByStep(1);
+            } else if (e.key === 'ArrowLeft') {
+                e.preventDefault();
+                scrollByStep(-1);
+            }
+        });
+
+        let scrollRaf = 0;
+        grid.addEventListener(
+            'scroll',
+            () => {
+                if (scrollRaf) return;
+                scrollRaf = window.requestAnimationFrame(() => {
+                    scrollRaf = 0;
+                    syncControls(false);
+                });
+            },
+            { passive: true }
+        );
+
+        window.addEventListener('resize', () => syncControls(false), { passive: true });
+        syncControls(false);
+        return syncControls;
     };
 
     // 5. Smooth Card Expansion (strict 350ms ease-out via CSS + accessible toggle)
@@ -874,11 +833,11 @@
         initPortraitParallax(prefersReducedMotion);
         initTactileButtons(prefersReducedMotion);
         const rollingCounters = initRollingNumbers(prefersReducedMotion);
-        initProjectFilters(rollingCounters, prefersReducedMotion);
+        const syncCarousel = initProjectCarousel(prefersReducedMotion);
+        initProjectFilters(rollingCounters, prefersReducedMotion, syncCarousel);
         initPullToRefresh(prefersReducedMotion, () => {
             rollingCounters.forEach((counter) => counter.rollIn());
         });
-        initCardReorder(prefersReducedMotion);
         initCardExpansion();
 
         // Quick-jump keyboard shortcuts (1-4 when not typing)
