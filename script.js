@@ -147,18 +147,8 @@
             light.intensity += (targetIntensity - light.intensity) * 0.1;
 
             const isLight = document.documentElement.getAttribute('data-theme') === 'light';
-            const baseDot = isLight ? 'rgba(20, 20, 18, 0.10)' : 'rgba(243, 241, 234, 0.08)';
+            const baseDot = isLight ? 'rgba(17, 19, 24, 0.08)' : 'rgba(242, 244, 248, 0.07)';
             const accentRgb = isLight ? '200, 66, 27' : '232, 93, 53';
-
-            // Soft damped studio spotlight following pointer
-            if (light.intensity > 0.01) {
-                const halo = ctx.createRadialGradient(light.x, light.y, 0, light.x, light.y, 320);
-                const haloAlpha = (isLight ? 0.055 : 0.075) * light.intensity;
-                halo.addColorStop(0, `rgba(${accentRgb}, ${haloAlpha.toFixed(4)})`);
-                halo.addColorStop(1, `rgba(${accentRgb}, 0)`);
-                ctx.fillStyle = halo;
-                ctx.fillRect(0, 0, width, height);
-            }
 
             for (let x = GRID_STEP / 2; x < width; x += GRID_STEP) {
                 for (let y = GRID_STEP / 2; y < height; y += GRID_STEP) {
@@ -167,10 +157,10 @@
 
                     if (light.intensity > 0.01) {
                         const dist = Math.hypot(light.x - x, light.y - y);
-                        if (dist < 170) {
-                            const t = (1 - dist / 170) * light.intensity;
-                            radius = 0.8 + t * 1.15;
-                            fill = `rgba(${accentRgb}, ${(0.12 + t * 0.44).toFixed(3)})`;
+                        if (dist < 150) {
+                            const t = (1 - dist / 150) * light.intensity;
+                            radius = 0.8 + t * 1.1;
+                            fill = `rgba(${accentRgb}, ${(0.14 + t * 0.42).toFixed(3)})`;
                         }
                     }
 
@@ -703,12 +693,11 @@
 
             if (statusEl) {
                 if (total === 0) {
-                    statusEl.textContent = '00 / 00';
+                    statusEl.textContent = '0 of 0';
                 } else {
                     const step = Math.max(1, getStepWidth());
                     const currentIdx = Math.min(total, Math.floor(grid.scrollLeft / step + 0.5) + 1);
-                    const pad = (n) => String(n).padStart(2, '0');
-                    statusEl.textContent = `${pad(currentIdx)} / ${pad(total)}`;
+                    statusEl.textContent = `${currentIdx} of ${total}`;
                 }
             }
         };
@@ -882,25 +871,6 @@
             });
         }
 
-        // Scroll Reveal
-        const revealElements = document.querySelectorAll('.reveal-element');
-        if (prefersReducedMotion || !('IntersectionObserver' in window)) {
-            revealElements.forEach((el) => el.classList.add('active'));
-        } else {
-            const revealObserver = new IntersectionObserver(
-                (entries, observer) => {
-                    entries.forEach((entry) => {
-                        if (entry.isIntersecting) {
-                            entry.target.classList.add('active');
-                            observer.unobserve(entry.target);
-                        }
-                    });
-                },
-                { root: null, rootMargin: '0px 0px -8% 0px', threshold: 0.08 }
-            );
-            revealElements.forEach((el) => revealObserver.observe(el));
-        }
-
         // Smooth Scroll Navigation
         navLinks.forEach((link) => {
             link.addEventListener('click', function (e) {
@@ -922,18 +892,14 @@
             });
         });
 
-        // Throttled Scroll-Spy, Cinematic Header State & Scroll Progress Hairline
+        // Throttled Scroll-Spy, Header State & Scroll Progress Hairline
         const siteHeader = document.querySelector('.site-header');
         const scrollProgress = document.getElementById('scrollProgress');
-        const scrollCue = document.querySelector('.scroll-cue');
         let isScrolling = false;
         const updateActiveNav = () => {
             const y = window.scrollY;
             if (siteHeader) {
                 siteHeader.classList.toggle('is-scrolled', y > 24);
-            }
-            if (scrollCue) {
-                scrollCue.classList.toggle('is-hidden', y > 72);
             }
 
             let current = sections[0]?.getAttribute('id') || '';
@@ -1049,7 +1015,7 @@
 
                     if (response.ok) {
                         lastSubmitTime = Date.now();
-                        setStatus(formStatus, 'success', createSuccessCheckmark(), 'Message sent.');
+                        setStatus(formStatus, 'success', createSuccessCheckmark(), 'Your message has been sent.');
                         contactForm.reset();
                     } else {
                         let errorMsg = 'Unable to send. Please try again.';

@@ -100,7 +100,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
-        href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@1,6..72,400;1,6..72,500&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+        href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
         rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
@@ -219,10 +219,6 @@
         <symbol id="icon-tiktok" viewBox="0 0 24 24">
             <path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5" />
         </symbol>
-        <symbol id="icon-arrow-up-right" viewBox="0 0 24 24">
-            <path d="M7 7h10v10" />
-            <path d="M7 17 17 7" />
-        </symbol>
         <symbol id="icon-chevron-left" viewBox="0 0 24 24">
             <polyline points="15 18 9 12 15 6" />
         </symbol>
@@ -255,13 +251,6 @@
     </svg>
 
     <canvas id="spatialCanvas" class="spatial-canvas" aria-hidden="true"></canvas>
-    <div class="ambient-surface" aria-hidden="true"></div>
-    <svg class="film-grain" aria-hidden="true" focusable="false">
-        <filter id="cinemaGrain">
-            <feTurbulence type="fractalNoise" baseFrequency="0.82" numOctaves="3" stitchTiles="stitch" />
-        </filter>
-        <rect width="100%" height="100%" filter="url(#cinemaGrain)" />
-    </svg>
 
     <header class="site-header">
         <nav class="navbar" aria-label="Primary navigation">
@@ -276,25 +265,21 @@
             <ul class="nav-links" id="navLinks">
                 <li>
                     <a href="#hero" title="Index">
-                        <span class="nav-index" aria-hidden="true">01</span>
                         <span>Index</span>
                     </a>
                 </li>
                 <li>
                     <a href="#projects" title="Selected Builds">
-                        <span class="nav-index" aria-hidden="true">02</span>
                         <span>Builds</span>
                     </a>
                 </li>
                 <li>
                     <a href="#about" title="Craft &amp; Discipline">
-                        <span class="nav-index" aria-hidden="true">03</span>
                         <span>Craft</span>
                     </a>
                 </li>
                 <li>
                     <a href="#contact" title="Contact">
-                        <span class="nav-index" aria-hidden="true">04</span>
                         <span>Contact</span>
                     </a>
                 </li>
@@ -310,6 +295,8 @@
                         <use href="#icon-moon" />
                     </svg>
                 </button>
+
+                <a href="#contact" class="nav-cta" data-tactile>Get in Touch</a>
 
                 <button class="menu-toggle" id="menuToggle" type="button" aria-label="Toggle navigation menu"
                     aria-expanded="false" aria-controls="navLinks">
@@ -332,30 +319,17 @@
     <main id="main-content">
         <section id="hero" class="section hero-section" aria-labelledby="hero-heading">
             <div class="hero-content">
-                <div class="hero-text reveal-element">
-                    <div class="status-row">
-                        <span class="status-indicator" title="Open for freelance and full-time roles"
-                            aria-label="Available for work">
-                            <span class="status-dot" aria-hidden="true"></span>
-                            <span>Available for work</span>
-                        </span>
-                        <span class="meta-divider" aria-hidden="true">/</span>
-                        <span class="meta-item" title="Based in Cebu, Philippines">
-                            <span>Cebu, PH</span>
-                        </span>
-                    </div>
-
-                    <h1 id="hero-heading" class="hero-title">Mark Lacre</h1>
-                    <p class="hero-subtitle">Game &amp; Application Developer</p>
-                    <p class="hero-desc">Independent programmer building tactile desktop software, tactical card games,
-                        and low-level systems engineered to hold up under pressure.</p>
+                <div class="hero-text">
+                    <h1 id="hero-heading" class="hero-title">
+                        <span class="hero-title-primary">Mark Lacre</span>
+                        <span class="hero-title-accent">Game &amp; Application Developer</span>
+                    </h1>
+                    <p class="hero-desc">Independent programmer based in Cebu, Philippines—building tactile desktop
+                        software, tactical card games, and web applications engineered to hold up under pressure.</p>
 
                     <div class="hero-buttons">
                         <a href="#projects" class="btn btn-primary" data-tactile data-magnetic>
                             <span>Explore Builds</span>
-                            <svg class="icon icon-xs" aria-hidden="true">
-                                <use href="#icon-arrow-up-right" />
-                            </svg>
                         </a>
                         <a href="#contact" class="btn btn-secondary" data-tactile data-magnetic>
                             <span>Start a Conversation</span>
@@ -363,50 +337,33 @@
                     </div>
                 </div>
 
-                <figure class="hero-image-container reveal-element delay-1">
+                <figure class="hero-image-container">
                     <div class="profile-frame" id="profileFrame">
-                        <span class="frame-corner corner-tl" aria-hidden="true"></span>
-                        <span class="frame-corner corner-tr" aria-hidden="true"></span>
-                        <span class="frame-corner corner-bl" aria-hidden="true"></span>
-                        <span class="frame-corner corner-br" aria-hidden="true"></span>
                         <img src="Resources/mark-gines-lacre.jpg"
                             alt="Portrait of Mark Gines Lacre (Mark Lacre), Game and Application Developer"
-                            class="profile-img" width="280" height="340" fetchpriority="high" decoding="async">
+                            class="profile-img" width="420" height="500" fetchpriority="high" decoding="async">
                     </div>
-                    <figcaption class="portrait-caption">
-                        <span>M.G. LACRE</span>
-                        <span class="caption-role">DEV // PH</span>
-                    </figcaption>
                 </figure>
-            </div>
-
-            <dl class="metrics-strip reveal-element delay-2" aria-label="Studio specifications">
-                <div class="metric-item" title="Over 4 years of experience in Game and Application Development">
-                    <dt class="metric-label">Experience</dt>
-                    <dd class="metric-value"><span data-rolling-number="4">4</span>+ <span
-                            class="metric-unit">years</span></dd>
-                </div>
-                <div class="metric-item" title="Over 9 completed software and game projects">
-                    <dt class="metric-label">Shipped</dt>
-                    <dd class="metric-value"><span data-rolling-number="9">9</span>+ <span
-                            class="metric-unit">builds</span></dd>
-                </div>
-                <div class="metric-item metric-item-wide">
-                    <dt class="metric-label">Primary Toolchain</dt>
-                    <dd class="metric-spec">C# · C++ · Python · TypeScript</dd>
-                </div>
-            </dl>
-
-            <div class="scroll-cue" aria-hidden="true">
-                <span class="scroll-cue-label">Scroll</span>
-                <span class="scroll-cue-line"></span>
             </div>
         </section>
 
+        <div class="contrast-band" aria-label="Core languages and tools">
+            <div class="contrast-band-inner">
+                <span class="band-label">Core Toolchain</span>
+                <ul class="band-list">
+                    <li>C#</li>
+                    <li>C++</li>
+                    <li>.NET Core</li>
+                    <li>Python</li>
+                    <li>TypeScript</li>
+                    <li>WinForms</li>
+                </ul>
+            </div>
+        </div>
+
         <section id="projects" class="section" aria-labelledby="projects-heading">
-            <div class="section-header project-header reveal-element">
+            <div class="section-header project-header">
                 <div class="project-header-left">
-                    <span class="section-eyebrow">02 / Selected Builds</span>
                     <div class="section-title-row">
                         <h2 id="projects-heading" class="section-title">Shipped Works</h2>
                         <span class="section-count" title="Visible builds" aria-label="Visible projects">
@@ -428,14 +385,11 @@
 
             <div class="projects-carousel">
                 <div class="projects-grid" id="projectsGrid" tabindex="0" aria-label="Selected project builds">
-                <article class="project-card reveal-element" data-project-id="omorfes-eikones" data-category="web">
+                <article class="project-card" data-project-id="omorfes-eikones" data-category="web">
                     <div class="card-plate has-banner plate-omorfes">
                         <img src="Resources/omorfes-hero-banner.jpg"
                             alt="Omorfes Eikones digital photography gallery banner" class="plate-banner"
                             width="1280" height="720" loading="lazy" decoding="async">
-                        <div class="plate-overlay" aria-hidden="true">
-                            <span class="plate-code">BUILD 01</span>
-                        </div>
                     </div>
 
                     <div class="card-body">
@@ -460,7 +414,7 @@
                             <h3 class="card-title">Omorfes Eikones</h3>
                         </div>
                         <p class="card-desc">A curated digital photography gallery ("beautiful pictures") built around
-                            sculpted light, editorial framing, and quiet spatial navigation.</p>
+                            sculpted light, editorial framing, and unhurried spatial navigation.</p>
                         <div id="details-omorfes" class="card-expand-panel" aria-hidden="true">
                             <div class="card-expand-inner">
                                 <p class="card-expand-copy">Omorfes Eikones—Greek for "beautiful pictures"—is a web
@@ -474,22 +428,16 @@
                                 aria-label="Open Omorfes Eikones gallery website (opens in new tab)"
                                 title="Visit Omorfes Eikones">
                                 <span>Visit Gallery</span>
-                                <svg class="icon icon-xs" aria-hidden="true">
-                                    <use href="#icon-arrow-up-right" />
-                                </svg>
                             </a>
                         </div>
                     </div>
                 </article>
 
-                <article class="project-card reveal-element delay-1" data-project-id="sams-web" data-category="web tool">
+                <article class="project-card" data-project-id="sams-web" data-category="web tool">
                     <div class="card-plate has-banner plate-sams">
                         <img src="Resources/sams-web-banner.jpg"
                             alt="SAMS Web App floating glass schedule interface and golden stage microphone banner"
                             class="plate-banner" width="1280" height="720" loading="lazy" decoding="async">
-                        <div class="plate-overlay" aria-hidden="true">
-                            <span class="plate-code">BUILD 02</span>
-                        </div>
                     </div>
 
                     <div class="card-body">
@@ -513,7 +461,7 @@
                                 aria-hidden="true">
                             <h3 class="card-title">SAMS Web App</h3>
                         </div>
-                        <p class="card-desc">The modern web evolution of SAMS—real-time speaker scheduling, bookings,
+                        <p class="card-desc">The modern web evolution of SAMS—live speaker scheduling, bookings,
                             and reminders in the browser.</p>
                         <div id="details-sams-web" class="card-expand-panel" aria-hidden="true">
                             <div class="card-expand-inner">
@@ -527,24 +475,18 @@
                                 class="card-link" data-tactile
                                 aria-label="Open SAMS Web App live site (opens in new tab)" title="Open SAMS Web App">
                                 <span>Open App</span>
-                                <svg class="icon icon-xs" aria-hidden="true">
-                                    <use href="#icon-arrow-up-right" />
-                                </svg>
                             </a>
                         </div>
                     </div>
                 </article>
 
-                <article class="project-card reveal-element delay-1" data-project-id="starchord" data-category="game web">
+                <article class="project-card" data-project-id="starchord" data-category="game web">
                     <div class="card-plate has-banner has-emblem plate-starchord">
                         <img src="Resources/starchord-banner.jpg"
                             alt="STARCHORD celestial astral observatory with floating arcane cards" class="plate-banner"
                             width="1280" height="720" loading="lazy" decoding="async">
                         <img src="Resources/tcg-wordlogo.png" alt="STARCHORD title wordmark" class="plate-wordlogo"
                             loading="lazy" decoding="async">
-                        <div class="plate-overlay" aria-hidden="true">
-                            <span class="plate-code">BUILD 03</span>
-                        </div>
                     </div>
 
                     <div class="card-body">
@@ -568,8 +510,8 @@
                                 height="34" aria-hidden="true">
                             <h3 class="card-title">STARCHORD</h3>
                         </div>
-                        <p class="card-desc">A fantasy deck-builder where quiet strategy and living lore collide in the
-                            browser.</p>
+                        <p class="card-desc">A fantasy deck-builder where deliberate strategy and living lore collide in
+                            the browser.</p>
                         <div id="details-starchord" class="card-expand-panel" aria-hidden="true">
                             <div class="card-expand-inner">
                                 <p class="card-expand-copy">Free-to-play web trading card game set in a fantasy
@@ -581,22 +523,16 @@
                                 class="card-link" data-tactile aria-label="Open STARCHORD live build (opens in new tab)"
                                 title="Play STARCHORD">
                                 <span>Play Build</span>
-                                <svg class="icon icon-xs" aria-hidden="true">
-                                    <use href="#icon-arrow-up-right" />
-                                </svg>
                             </a>
                         </div>
                     </div>
                 </article>
 
-                <article class="project-card reveal-element delay-1" data-project-id="quest-flag" data-category="game web">
+                <article class="project-card" data-project-id="quest-flag" data-category="game web">
                     <div class="card-plate has-banner plate-quest">
                         <img src="Resources/og-preview.png"
                             alt="Quest of the Flag live multiplayer trivia tug-of-war arena banner" class="plate-banner"
-                            loading="lazy" decoding="async">
-                        <div class="plate-overlay" aria-hidden="true">
-                            <span class="plate-code">BUILD 04</span>
-                        </div>
+                            width="1280" height="720" loading="lazy" decoding="async">
                     </div>
 
                     <div class="card-body">
@@ -634,25 +570,20 @@
                                 aria-label="Open Quest of the Flag live build (opens in new tab)"
                                 title="Play Quest of the Flag">
                                 <span>Play Build</span>
-                                <svg class="icon icon-xs" aria-hidden="true">
-                                    <use href="#icon-arrow-up-right" />
-                                </svg>
                             </a>
                         </div>
                     </div>
                 </article>
 
-                <article class="project-card reveal-element delay-2" data-project-id="cyber-defender"
+                <article class="project-card" data-project-id="cyber-defender"
                     data-category="game">
                     <div class="card-plate has-banner has-emblem plate-cyber">
                         <img src="Resources/cyber-defender-banner.jpg"
                             alt="Cyber Defender retro pixel-art cyberpunk firewall battle scene"
-                            class="plate-banner plate-banner-pixel" loading="lazy" decoding="async">
+                            class="plate-banner plate-banner-pixel" width="1280" height="720" loading="lazy"
+                            decoding="async">
                         <img src="Resources/Banner.png_no_bg.png" alt="Cyber Defender pixel ribbon banner"
                             class="plate-wordlogo plate-wordlogo-wide" loading="lazy" decoding="async">
-                        <div class="plate-overlay" aria-hidden="true">
-                            <span class="plate-code">BUILD 05</span>
-                        </div>
                     </div>
 
                     <div class="card-body">
@@ -689,22 +620,16 @@
                                 rel="noopener noreferrer" class="card-link" data-tactile
                                 aria-label="Open Cyber Defender repository (opens in new tab)" title="View Source">
                                 <span>Source</span>
-                                <svg class="icon icon-xs" aria-hidden="true">
-                                    <use href="#icon-arrow-up-right" />
-                                </svg>
                             </a>
                         </div>
                     </div>
                 </article>
 
-                <article class="project-card reveal-element delay-2" data-project-id="sams" data-category="tool">
+                <article class="project-card" data-project-id="sams" data-category="tool">
                     <div class="card-plate has-banner plate-sams">
                         <img src="Resources/sams-banner.jpg"
                             alt="SAMS architectural studio podium and schedule grid banner" class="plate-banner"
                             width="1280" height="720" loading="lazy" decoding="async">
-                        <div class="plate-overlay" aria-hidden="true">
-                            <span class="plate-code">BUILD 06</span>
-                        </div>
                     </div>
 
                     <div class="card-body">
@@ -728,7 +653,7 @@
                                 aria-hidden="true">
                             <h3 class="card-title">SAMS</h3>
                         </div>
-                        <p class="card-desc">Quiet, dependable speaker scheduling—crafted for clarity and speed at the
+                        <p class="card-desc">Focused, dependable speaker scheduling—crafted for clarity and speed at the
                             terminal.</p>
                         <div id="details-sams" class="card-expand-panel" aria-hidden="true">
                             <div class="card-expand-inner">
@@ -741,9 +666,6 @@
                                 class="card-link" data-tactile aria-label="Open SAMS repository (opens in new tab)"
                                 title="View Source">
                                 <span>Source</span>
-                                <svg class="icon icon-xs" aria-hidden="true">
-                                    <use href="#icon-arrow-up-right" />
-                                </svg>
                             </a>
                         </div>
                     </div>
@@ -755,7 +677,7 @@
                         <div class="carousel-progress-fill" id="carouselProgressFill"></div>
                     </div>
                     <div class="carousel-nav-group">
-                        <span class="carousel-status" id="carouselStatus" aria-live="polite">01 / 06</span>
+                        <span class="carousel-status" id="carouselStatus" aria-live="polite">1 of 6</span>
                         <button type="button" class="carousel-btn" id="carouselPrev" data-tactile
                             aria-label="Previous project" title="Previous project" disabled>
                             <svg class="icon" aria-hidden="true">
@@ -774,35 +696,19 @@
         </section>
 
         <section id="about" class="section" aria-labelledby="about-heading">
-            <div class="section-header reveal-element">
-                <span class="section-eyebrow">03 / Craft &amp; Discipline</span>
-                <h2 id="about-heading" class="section-title">How I Build</h2>
-            </div>
-
-            <div class="unified-panel about-panel reveal-element delay-1">
+            <div class="about-layout">
                 <div class="about-grid">
-                    <div class="about-narrative">
+                    <div class="about-lead-col">
+                        <h2 id="about-heading" class="section-title about-statement">Shaping systems and playable worlds
+                            that feel deliberate down to the millisecond.</h2>
                         <p class="lead-copy">
                             I approach software with the discipline of a systems engineer and the pacing of a game
                             designer—shaping <strong>C#</strong>, <strong>C++</strong>, and <strong>Python</strong> into
-                            responsive desktop utilities and interactive worlds that feel deliberate down to the
-                            millisecond.
+                            responsive desktop utilities and interactive browser builds.
                         </p>
                         <blockquote class="editorial-quote">
                             "Every system carries a narrative; thoughtful architecture lets it read effortlessly."
                         </blockquote>
-
-                        <div class="stack-group">
-                            <h3 class="group-heading">Languages &amp; Runtime</h3>
-                            <ul class="stack-ledger" aria-label="Programming languages and technologies">
-                                <li>C</li>
-                                <li>C++</li>
-                                <li>C# / .NET Core</li>
-                                <li>Python</li>
-                                <li>TypeScript</li>
-                                <li>HTML / CSS / JS</li>
-                            </ul>
-                        </div>
                     </div>
 
                     <div class="about-proficiency">
@@ -810,39 +716,27 @@
 
                         <dl class="discipline-ledger">
                             <div class="discipline-row">
-                                <dt class="discipline-name">
-                                    <span class="discipline-num">01</span>
-                                    <span>Desktop Applications</span>
-                                </dt>
+                                <dt class="discipline-name">Desktop Applications</dt>
                                 <dd class="discipline-detail">C# WinForms, .NET Core utilities, deterministic UI state,
-                                    offline-first tooling</dd>
+                                    and offline-first desktop tooling.</dd>
                             </div>
 
                             <div class="discipline-row">
-                                <dt class="discipline-name">
-                                    <span class="discipline-num">02</span>
-                                    <span>Gameplay &amp; Card Systems</span>
-                                </dt>
-                                <dd class="discipline-detail">Turn loops, deck &amp; counter-play mechanics, game feel,
-                                    browser &amp; desktop builds</dd>
+                                <dt class="discipline-name">Gameplay &amp; Card Systems</dt>
+                                <dd class="discipline-detail">Turn loops, deck and counter-play mechanics, tactile game
+                                    feel, and browser or desktop builds.</dd>
                             </div>
 
                             <div class="discipline-row">
-                                <dt class="discipline-name">
-                                    <span class="discipline-num">03</span>
-                                    <span>Linux &amp; Systems</span>
-                                </dt>
+                                <dt class="discipline-name">Linux &amp; Systems</dt>
                                 <dd class="discipline-detail">C/C++ fundamentals, CLI automation, environment hardening,
-                                    performance profiling</dd>
+                                    and performance profiling.</dd>
                             </div>
 
                             <div class="discipline-row">
-                                <dt class="discipline-name">
-                                    <span class="discipline-num">04</span>
-                                    <span>Interactive Web</span>
-                                </dt>
-                                <dd class="discipline-detail">Vanilla TypeScript/JavaScript, custom canvas rendering,
-                                    accessible semantic UI</dd>
+                                <dt class="discipline-name">Interactive Web</dt>
+                                <dd class="discipline-detail">TypeScript and vanilla JavaScript interfaces, custom
+                                    canvas rendering, and accessible semantic UI.</dd>
                             </div>
                         </dl>
                     </div>
@@ -851,65 +745,90 @@
         </section>
 
         <section id="contact" class="section contact-section" aria-labelledby="contact-heading">
-            <div class="section-header contact-header reveal-element">
-                <div>
-                    <span class="section-eyebrow">04 / Correspondence</span>
-                    <h2 id="contact-heading" class="section-title">Get in Touch</h2>
-                    <p class="contact-subtitle">Available for game development, desktop tooling, and engineering
-                        collaborations.</p>
+            <div class="contact-layout">
+                <div class="contact-split">
+                    <div class="contact-info">
+                        <h2 id="contact-heading" class="section-title">Get in Touch</h2>
+                        <p class="contact-subtitle">Available for game development, desktop tooling, and engineering
+                            collaborations from Cebu, Philippines.</p>
+
+                        <div class="social-row contact-socials">
+                            <a href="https://github.com/mglogicdev" target="_blank" rel="noopener noreferrer"
+                                class="social-link" data-tactile aria-label="GitHub profile (opens in new tab)"
+                                title="GitHub">
+                                <svg class="icon" aria-hidden="true">
+                                    <use href="#icon-github" />
+                                </svg>
+                                <span>GitHub</span>
+                            </a>
+                            <a href="https://www.linkedin.com/in/mark-gines-lacre-55695a352/" target="_blank"
+                                rel="noopener noreferrer" class="social-link" data-tactile
+                                aria-label="LinkedIn profile (opens in new tab)" title="LinkedIn">
+                                <svg class="icon" aria-hidden="true">
+                                    <use href="#icon-linkedin" />
+                                </svg>
+                                <span>LinkedIn</span>
+                            </a>
+                            <a href="https://www.instagram.com/mglogicdev/" target="_blank" rel="noopener noreferrer"
+                                class="social-link" data-tactile aria-label="Instagram profile (opens in new tab)"
+                                title="Instagram">
+                                <svg class="icon" aria-hidden="true">
+                                    <use href="#icon-instagram" />
+                                </svg>
+                                <span>Instagram</span>
+                            </a>
+                            <a href="https://www.tiktok.com/@mglogicdev" target="_blank" rel="noopener noreferrer"
+                                class="social-link" data-tactile aria-label="TikTok profile (opens in new tab)"
+                                title="TikTok">
+                                <svg class="icon" aria-hidden="true">
+                                    <use href="#icon-tiktok" />
+                                </svg>
+                                <span>TikTok</span>
+                            </a>
+                        </div>
+                    </div>
+
+                    <form id="contactForm" action="https://formspree.io/f/mkjgvzvw" method="POST" novalidate>
+                        <!-- Honeypot anti-spam field -->
+                        <div class="hp-field" aria-hidden="true">
+                            <label for="website">Website</label>
+                            <input type="text" id="website" name="_gotcha" tabindex="-1" autocomplete="off">
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="name">Name</label>
+                                <input type="text" id="name" name="name" autocomplete="name" maxlength="100"
+                                    placeholder="Jane Doe" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="email">Email</label>
+                                <input type="email" id="email" name="email" autocomplete="email" maxlength="150"
+                                    placeholder="jane@example.com" required>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="subject">Subject</label>
+                            <input type="text" id="subject" name="_subject" maxlength="160" placeholder="Project inquiry"
+                                required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="message">Message</label>
+                            <textarea id="message" name="message" rows="5" maxlength="3000"
+                                placeholder="Tell me about what you're building…" required></textarea>
+                        </div>
+
+                        <div class="form-actions">
+                            <div id="formStatus" class="form-status" role="status" aria-live="polite"></div>
+                            <button type="submit" id="submitBtn" class="btn btn-primary btn-submit" data-tactile
+                                data-magnetic>
+                                <span>Send Dispatch</span>
+                            </button>
+                        </div>
+                    </form>
                 </div>
-                <span class="meta-item reply-badge" title="Typical response time is under 24 hours">
-                    <svg class="icon icon-xs" aria-hidden="true">
-                        <use href="#icon-clock" />
-                    </svg>
-                    <span>&lt; 24h reply</span>
-                </span>
-            </div>
-
-            <div class="unified-panel contact-panel reveal-element delay-1">
-                <form id="contactForm" action="https://formspree.io/f/mkjgvzvw" method="POST" novalidate>
-                    <!-- Honeypot anti-spam field -->
-                    <div class="hp-field" aria-hidden="true">
-                        <label for="website">Website</label>
-                        <input type="text" id="website" name="_gotcha" tabindex="-1" autocomplete="off">
-                    </div>
-
-                    <div class="form-row">
-                        <div class="form-group">
-                            <label for="name">Name</label>
-                            <input type="text" id="name" name="name" autocomplete="name" maxlength="100"
-                                placeholder="Jane Doe" required>
-                        </div>
-                        <div class="form-group">
-                            <label for="email">Email</label>
-                            <input type="email" id="email" name="email" autocomplete="email" maxlength="150"
-                                placeholder="jane@example.com" required>
-                        </div>
-                    </div>
-
-                    <div class="form-group">
-                        <label for="subject">Subject</label>
-                        <input type="text" id="subject" name="_subject" maxlength="160" placeholder="Project inquiry"
-                            required>
-                    </div>
-
-                    <div class="form-group">
-                        <label for="message">Message</label>
-                        <textarea id="message" name="message" rows="5" maxlength="3000"
-                            placeholder="Tell me about what you're building…" required></textarea>
-                    </div>
-
-                    <div class="form-actions">
-                        <div id="formStatus" class="form-status" role="status" aria-live="polite"></div>
-                        <button type="submit" id="submitBtn" class="btn btn-primary btn-submit" data-tactile
-                            data-magnetic>
-                            <span>Send Dispatch</span>
-                            <svg class="icon icon-xs" aria-hidden="true">
-                                <use href="#icon-send" />
-                            </svg>
-                        </button>
-                    </div>
-                </form>
 
                 <footer class="contact-footer">
                     <span class="footer-brand">
@@ -917,58 +836,12 @@
                             <img src="Resources/MG_LOGO-removebg-preview.png" alt="" class="logo-img" width="20"
                                 height="20">
                         </span>
-                        <span class="copyright">© Mark Gines Lacre · MGLOGICDEV</span>
+                        <span class="copyright">© Mark Gines Lacre, MGLOGICDEV</span>
                     </span>
-                    <div class="social-row">
-                        <a href="https://github.com/mglogicdev" target="_blank" rel="noopener noreferrer"
-                            class="social-link" data-tactile aria-label="GitHub profile (opens in new tab)"
-                            title="GitHub">
-                            <svg class="icon" aria-hidden="true">
-                                <use href="#icon-github" />
-                            </svg>
-                            <span>GitHub</span>
-                            <svg class="icon icon-xs" aria-hidden="true">
-                                <use href="#icon-arrow-up-right" />
-                            </svg>
-                        </a>
-                        <a href="https://www.linkedin.com/in/mark-gines-lacre-55695a352/" target="_blank"
-                            rel="noopener noreferrer" class="social-link" data-tactile
-                            aria-label="LinkedIn profile (opens in new tab)" title="LinkedIn">
-                            <svg class="icon" aria-hidden="true">
-                                <use href="#icon-linkedin" />
-                            </svg>
-                            <span>LinkedIn</span>
-                            <svg class="icon icon-xs" aria-hidden="true">
-                                <use href="#icon-arrow-up-right" />
-                            </svg>
-                        </a>
-                        <a href="https://www.instagram.com/mglogicdev/" target="_blank" rel="noopener noreferrer"
-                            class="social-link" data-tactile aria-label="Instagram profile (opens in new tab)"
-                            title="Instagram">
-                            <svg class="icon" aria-hidden="true">
-                                <use href="#icon-instagram" />
-                            </svg>
-                            <span>Instagram</span>
-                            <svg class="icon icon-xs" aria-hidden="true">
-                                <use href="#icon-arrow-up-right" />
-                            </svg>
-                        </a>
-                        <a href="https://www.tiktok.com/@mglogicdev" target="_blank" rel="noopener noreferrer"
-                            class="social-link" data-tactile aria-label="TikTok profile (opens in new tab)"
-                            title="TikTok">
-                            <svg class="icon" aria-hidden="true">
-                                <use href="#icon-tiktok" />
-                            </svg>
-                            <span>TikTok</span>
-                            <svg class="icon icon-xs" aria-hidden="true">
-                                <use href="#icon-arrow-up-right" />
-                            </svg>
-                        </a>
-                        <a href="#hero" class="social-link back-to-top" data-tactile aria-label="Back to top"
-                            title="Back to top">
-                            <span>Top ↑</span>
-                        </a>
-                    </div>
+                    <a href="#hero" class="social-link back-to-top" data-tactile aria-label="Back to top"
+                        title="Back to top">
+                        <span>Back to top</span>
+                    </a>
                 </footer>
             </div>
         </section>
